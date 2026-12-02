@@ -15,7 +15,9 @@ test('Google Maps centers on a selected venue with validated WGS84 coordinates',
   assert.match(source, /venues\.find\(hasValidMapCoordinates\)/);
   assert.match(source, /venues\.filter\(hasValidMapCoordinates\)/);
   assert.match(source, /https:\/\/www\.google\.com\/maps\?q=/);
-  assert.match(source, /selectedMarkerVenue\.latitude,\$\{selectedMarkerVenue\.longitude\}/);
+  assert.match(source, /const googleMapsEmbedUrl = selectedMarkerVenue/);
+  assert.match(source, /selectedMarkerVenue\.latitude/);
+  assert.match(source, /selectedMarkerVenue\.longitude/);
   assert.match(source, /<iframe[\s\S]*title=/);
   assert.doesNotMatch(source, /<svg|projectCoords/);
 });
