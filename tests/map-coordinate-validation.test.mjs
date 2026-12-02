@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+// Regression coverage for the Google Maps embed and venue-selection behavior.
 const source = readFileSync(new URL('../src/components/MapScreen.tsx', import.meta.url), 'utf8');
 
 test('Google Maps centers on a selected venue with validated WGS84 coordinates', () => {
