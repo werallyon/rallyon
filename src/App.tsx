@@ -43,7 +43,7 @@ import { sortGamesByFavorites, isFavoriteTeamGame } from './services/teamPrefere
 type AuthView = 'WELCOME' | 'SIGN_IN' | 'SIGN_UP' | 'FORGOT_PASSWORD';
 
 function RallyOnMain() {
-  const { currentUser, authState, updateUser } = useAuth();
+  const { currentUser, authState, updateUser, profileSaveError, clearProfileSaveError } = useAuth();
   const [authView, setAuthView] = useState<AuthView>('WELCOME');
 
   const [currentTab, setCurrentTab] = useState<NavTab>('HOME');
@@ -311,6 +311,19 @@ function RallyOnMain() {
       />
 
       <main className="max-w-md mx-auto px-4 pt-4 pb-24">
+        {currentTab === 'HOME' && profileSaveError && (
+          <div role="alert" className="mb-3 flex items-start justify-between gap-3 rounded-xl border border-red-500/40 bg-red-950/50 px-3 py-2.5 text-xs text-red-100">
+            <span>{profileSaveError}</span>
+            <button
+              type="button"
+              onClick={clearProfileSaveError}
+              aria-label="Dismiss profile save error"
+              className="shrink-0 font-bold text-red-200 hover:text-white"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
         {currentTab === 'HOME' && (
           <HomeScreen
             games={games}
