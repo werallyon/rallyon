@@ -27,3 +27,12 @@ test('existing browser storage receives newly seeded DFW cities without dropping
   assert.match(service, /storedMarketIds\.has\(market\.id\)/);
   assert.match(service, /storedCityIds\.has\(city\.id\)/);
 });
+
+test('live verification prompt uses the active market instead of a hardcoded city', () => {
+  const live = readFileSync(new URL('../src/components/LiveScreen.tsx', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(live, /marketName: string/);
+  assert.match(live, /in \{marketName\} right now/);
+  assert.match(app, /marketName=\{activeMarket\.name\}/);
+  assert.doesNotMatch(live, /in Austin right now/);
+});
