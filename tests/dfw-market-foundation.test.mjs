@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const migration = readFileSync(new URL('../supabase/migrations/20261204170000_seed_dfw_market_foundation.sql', import.meta.url), 'utf8');
+const markets = readFileSync(new URL('../src/data/marketsData.ts', import.meta.url), 'utf8');
+
+test('DFW migration creates a distinct preparing market without activating an empty venue market', () => {
+  assert.match(migration, /'dallas-fort-worth'/);
+  assert.match(migration, /'America\/Chicago'/);
+  assert.match(migration, /'PREPARING'/);
+  assert.doesNotMatch(migration, /insert into public\.venues/i);
+  assert.match(migration, /on conflict \(slug\) do update/i);
+});
+
+test('DFW market city list covers the principal Dallas-Fort Worth submarkets', () => {
+  for (const city of ['Dallas, TX', 'Fort Worth, TX', 'Arlington, TX', 'Plano, TX', 'Frisco, TX', 'Irving, TX', 'Grapevine, TX', 'Denton, TX', 'McKinney, TX', 'Grand Prairie, TX', 'Richardson, TX', 'Lewisville, TX', 'Addison, TX']) {
+    assert.ok(migration.includes(city), `migration missing ${city}`);
+    assert.ok(markets.includes(city), `local market seed missing ${city}`);
+  }
+});
