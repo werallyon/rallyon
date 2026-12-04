@@ -507,6 +507,116 @@ export const SEEDED_CITIES: City[] = [
     population: 394000,
     status: 'ACTIVE'
   },
+  {
+    id: 'city_plano',
+    market_id: 'market_dfw',
+    name: 'Plano, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0198,
+    longitude: -96.6989,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_frisco',
+    market_id: 'market_dfw',
+    name: 'Frisco, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.1507,
+    longitude: -96.8236,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_irving',
+    market_id: 'market_dfw',
+    name: 'Irving, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.814,
+    longitude: -96.9489,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_grapevine',
+    market_id: 'market_dfw',
+    name: 'Grapevine, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9343,
+    longitude: -97.0781,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_denton',
+    market_id: 'market_dfw',
+    name: 'Denton, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.2148,
+    longitude: -97.1331,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_mckinney',
+    market_id: 'market_dfw',
+    name: 'McKinney, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.1972,
+    longitude: -96.6397,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_grand_prairie',
+    market_id: 'market_dfw',
+    name: 'Grand Prairie, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.746,
+    longitude: -96.9978,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_richardson',
+    market_id: 'market_dfw',
+    name: 'Richardson, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9483,
+    longitude: -96.7299,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_lewisville',
+    market_id: 'market_dfw',
+    name: 'Lewisville, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0462,
+    longitude: -96.9942,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_addison',
+    market_id: 'market_dfw',
+    name: 'Addison, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9618,
+    longitude: -96.8292,
+    status: 'ACTIVE'
+  },
 
   // Houston Cities
   {
