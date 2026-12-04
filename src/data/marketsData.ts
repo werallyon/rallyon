@@ -480,7 +480,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.7767,
     longitude: -96.797,
-    population: 1304000,
+    population: 1403553,
     status: 'ACTIVE'
   },
   {
@@ -492,7 +492,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.7555,
     longitude: -97.3308,
-    population: 935000,
+    population: 1043173,
     status: 'ACTIVE'
   },
   {
@@ -504,7 +504,127 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.7357,
     longitude: -97.1081,
-    population: 394000,
+    population: 420028,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_plano',
+    market_id: 'market_dfw',
+    name: 'Plano, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0198,
+    longitude: -96.6989,
+    population: 301320,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_frisco',
+    market_id: 'market_dfw',
+    name: 'Frisco, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.1507,
+    longitude: -96.8236,
+    population: 241538,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_irving',
+    market_id: 'market_dfw',
+    name: 'Irving, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.814,
+    longitude: -96.9489,
+    population: 268104,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_grapevine',
+    market_id: 'market_dfw',
+    name: 'Grapevine, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9343,
+    longitude: -97.0781,
+    population: 52605,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_denton',
+    market_id: 'market_dfw',
+    name: 'Denton, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.2148,
+    longitude: -97.1331,
+    population: 166258,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_mckinney',
+    market_id: 'market_dfw',
+    name: 'McKinney, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.1972,
+    longitude: -96.6397,
+    population: 232291,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_grand_prairie',
+    market_id: 'market_dfw',
+    name: 'Grand Prairie, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.746,
+    longitude: -96.9978,
+    population: 216881,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_richardson',
+    market_id: 'market_dfw',
+    name: 'Richardson, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9483,
+    longitude: -96.7299,
+    population: 124859,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_lewisville',
+    market_id: 'market_dfw',
+    name: 'Lewisville, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0462,
+    longitude: -96.9942,
+    population: 142060,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_addison',
+    market_id: 'market_dfw',
+    name: 'Addison, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9618,
+    longitude: -96.8292,
+    population: 17876,
     status: 'ACTIVE'
   },
 

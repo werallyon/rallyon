@@ -36,6 +36,7 @@ interface LiveScreenProps {
   onSelectGame: (game: SportsGame) => void;
   onSelectVenue: (venue: Venue) => void;
   favoriteTeams?: TeamReference[];
+  marketName: string;
 }
 
 export const LiveScreen: React.FC<LiveScreenProps> = ({
@@ -46,7 +47,8 @@ export const LiveScreen: React.FC<LiveScreenProps> = ({
   venueGames,
   onSelectGame,
   onSelectVenue,
-  favoriteTeams
+  favoriteTeams,
+  marketName
 }) => {
   const [activeTab, setActiveTab] = useState<'FEED' | 'GAMES' | 'TRENDING'>('FEED');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
@@ -449,7 +451,7 @@ export const LiveScreen: React.FC<LiveScreenProps> = ({
           <div className="relative w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-2xl">
             <h2 className="text-lg font-black text-white mb-1">Broadcast Live Signal</h2>
             <p className="text-xs text-neutral-400 mb-4">
-              Help the RallyOn network verify live conditions in Austin right now.
+              Help the RallyOn network verify live conditions in {marketName} right now.
             </p>
 
             <form onSubmit={handleQuickReport} className="space-y-3.5">
