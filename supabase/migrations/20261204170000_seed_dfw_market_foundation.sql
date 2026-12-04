@@ -49,24 +49,26 @@ with dfw_market as (
         updated_at = now()
   returning id
 ),
-dfw_cities(name, state, state_code, country, latitude, longitude) as (
+-- 2026 city population estimates from NCTCOG's 2026 Population Estimates.
+-- Source: https://rdc.dfwmaps.com/pdfs/2026%20NCTCOG%20Population%20Estimates%20Publication.pdf
+dfw_cities(name, state, state_code, country, latitude, longitude, population) as (
   values
-    ('Dallas, TX', 'Texas', 'TX', 'USA', 32.7767::double precision, -96.7970::double precision),
-    ('Fort Worth, TX', 'Texas', 'TX', 'USA', 32.7555, -97.3308),
-    ('Arlington, TX', 'Texas', 'TX', 'USA', 32.7357, -97.1081),
-    ('Plano, TX', 'Texas', 'TX', 'USA', 33.0198, -96.6989),
-    ('Frisco, TX', 'Texas', 'TX', 'USA', 33.1507, -96.8236),
-    ('Irving, TX', 'Texas', 'TX', 'USA', 32.8140, -96.9489),
-    ('Grapevine, TX', 'Texas', 'TX', 'USA', 32.9343, -97.0781),
-    ('Denton, TX', 'Texas', 'TX', 'USA', 33.2148, -97.1331),
-    ('McKinney, TX', 'Texas', 'TX', 'USA', 33.1972, -96.6397),
-    ('Grand Prairie, TX', 'Texas', 'TX', 'USA', 32.7460, -96.9978),
-    ('Richardson, TX', 'Texas', 'TX', 'USA', 32.9483, -96.7299),
-    ('Lewisville, TX', 'Texas', 'TX', 'USA', 33.0462, -96.9942),
-    ('Addison, TX', 'Texas', 'TX', 'USA', 32.9618, -96.8292)
+    ('Dallas, TX', 'Texas', 'TX', 'USA', 32.7767::double precision, -96.7970::double precision, 1403553),
+    ('Fort Worth, TX', 'Texas', 'TX', 'USA', 32.7555, -97.3308, 1043173),
+    ('Arlington, TX', 'Texas', 'TX', 'USA', 32.7357, -97.1081, 420028),
+    ('Plano, TX', 'Texas', 'TX', 'USA', 33.0198, -96.6989, 301320),
+    ('Frisco, TX', 'Texas', 'TX', 'USA', 33.1507, -96.8236, 241538),
+    ('Irving, TX', 'Texas', 'TX', 'USA', 32.8140, -96.9489, 268104),
+    ('Grapevine, TX', 'Texas', 'TX', 'USA', 32.9343, -97.0781, 52605),
+    ('Denton, TX', 'Texas', 'TX', 'USA', 33.2148, -97.1331, 166258),
+    ('McKinney, TX', 'Texas', 'TX', 'USA', 33.1972, -96.6397, 232291),
+    ('Grand Prairie, TX', 'Texas', 'TX', 'USA', 32.7460, -96.9978, 216881),
+    ('Richardson, TX', 'Texas', 'TX', 'USA', 32.9483, -96.7299, 124859),
+    ('Lewisville, TX', 'Texas', 'TX', 'USA', 33.0462, -96.9942, 142060),
+    ('Addison, TX', 'Texas', 'TX', 'USA', 32.9618, -96.8292, 17876)
 )
 insert into public.cities (
-  market_id, name, state, state_code, country, latitude, longitude, status
+  market_id, name, state, state_code, country, latitude, longitude, population, status
 )
 select
   dfw_market.id,
@@ -76,6 +78,7 @@ select
   dfw_cities.country,
   dfw_cities.latitude,
   dfw_cities.longitude,
+  dfw_cities.population,
   'ACTIVE'
 from dfw_market
 cross join dfw_cities
@@ -84,5 +87,6 @@ on conflict (name, state_code, country) do update
       state = excluded.state,
       latitude = excluded.latitude,
       longitude = excluded.longitude,
+      population = excluded.population,
       status = 'ACTIVE',
       updated_at = now();
