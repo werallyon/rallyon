@@ -41,7 +41,7 @@ with dfw_market as (
         status = 'ACTIVE',
         -- Keep this market out of LIVE until venue coverage is verified.
         launch_status = case
-          when public.markets.launch_status in ('LIVE', 'EXPANDING', 'SOFT_LAUNCH')
+          when markets.launch_status in ('LIVE', 'EXPANDING', 'SOFT_LAUNCH')
             then public.markets.launch_status
           else 'PREPARING'
         end,
