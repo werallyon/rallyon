@@ -481,6 +481,7 @@ export const SEEDED_CITIES: City[] = [
     latitude: 32.7767,
     longitude: -96.797,
     population: 1304000,
+    population: 1403553,
     status: 'ACTIVE'
   },
   {
@@ -493,6 +494,7 @@ export const SEEDED_CITIES: City[] = [
     latitude: 32.7555,
     longitude: -97.3308,
     population: 935000,
+    population: 1043173,
     status: 'ACTIVE'
   },
   {
@@ -505,6 +507,7 @@ export const SEEDED_CITIES: City[] = [
     latitude: 32.7357,
     longitude: -97.1081,
     population: 394000,
+    population: 420028,
     status: 'ACTIVE'
   },
   {
@@ -516,6 +519,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 33.0198,
     longitude: -96.6989,
+    population: 301320,
     status: 'ACTIVE'
   },
   {
@@ -527,6 +531,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 33.1507,
     longitude: -96.8236,
+    population: 241538,
     status: 'ACTIVE'
   },
   {
@@ -538,6 +543,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.814,
     longitude: -96.9489,
+    population: 268104,
     status: 'ACTIVE'
   },
   {
@@ -549,6 +555,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.9343,
     longitude: -97.0781,
+    population: 52605,
     status: 'ACTIVE'
   },
   {
@@ -560,6 +567,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 33.2148,
     longitude: -97.1331,
+    population: 166258,
     status: 'ACTIVE'
   },
   {
@@ -571,6 +579,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 33.1972,
     longitude: -96.6397,
+    population: 232291,
     status: 'ACTIVE'
   },
   {
@@ -582,6 +591,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.746,
     longitude: -96.9978,
+    population: 216881,
     status: 'ACTIVE'
   },
   {
@@ -593,6 +603,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.9483,
     longitude: -96.7299,
+    population: 124859,
     status: 'ACTIVE'
   },
   {
@@ -604,6 +615,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 33.0462,
     longitude: -96.9942,
+    population: 142060,
     status: 'ACTIVE'
   },
   {
@@ -615,6 +627,7 @@ export const SEEDED_CITIES: City[] = [
     country: 'USA',
     latitude: 32.9618,
     longitude: -96.8292,
+    population: 17876,
     status: 'ACTIVE'
   },
 
