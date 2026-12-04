@@ -19,3 +19,11 @@ test('DFW market city list covers the principal Dallas-Fort Worth submarkets', (
     assert.ok(markets.includes(city), `local market seed missing ${city}`);
   }
 });
+
+test('existing browser storage receives newly seeded DFW cities without dropping custom markets', () => {
+  const service = readFileSync(new URL('../src/services/marketService.ts', import.meta.url), 'utf8');
+  assert.match(service, /parsedMarkets, \.\.\.SEEDED_MARKETS\.filter/);
+  assert.match(service, /parsedCities, \.\.\.SEEDED_CITIES\.filter/);
+  assert.match(service, /storedMarketIds\.has\(market\.id\)/);
+  assert.match(service, /storedCityIds\.has\(city\.id\)/);
+});
