@@ -42,7 +42,7 @@ with dfw_market as (
         -- Keep this market out of LIVE until venue coverage is verified.
         launch_status = case
           when markets.launch_status in ('LIVE', 'EXPANDING', 'SOFT_LAUNCH')
-            then public.markets.launch_status
+            then markets.launch_status
           else 'PREPARING'
         end,
         geographic_boundary = excluded.geographic_boundary,
