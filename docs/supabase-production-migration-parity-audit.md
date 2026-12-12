@@ -11,6 +11,10 @@
 
 Do not run a broad `supabase db push`, root `supabase db reset`, migration repair, or production migration until the historical SQL provenance and complete forward-only plan are resolved.
 
+## Ledger snapshot qualification
+
+The table below records the read-only snapshot from **2026-11-14** only. It must not be treated as the current complete hosted ledger: the later read-only inspection on **2026-12-04** reported 15 entries ending at `20261116230833`. See [Current migration-order reconciliation](#current-migration-order-reconciliation--latest-read-only-ledger-evidence-2026-12-04) before assigning or applying any migration version.
+
 ## Hosted migration ledger
 
 Production currently reports these 10 entries:
@@ -32,18 +36,23 @@ The current root migration directory also contained an unrecorded `2026111105000
 
 The five missing SQL files were not found in the `supabase/migrations` directory on any of the repository's 25 enumerated branches, including `main`, the PR #6 backup/rebuild branches, and the active P0/security/sports-sync branches. GitHub's path-specific commit history also returned no commits for any of the five exact expected paths, indicating they were never committed at those paths in this repository's retained history. The Supabase migration ledger stores version/name metadata, not the original SQL body. Exact checksums and source cannot be recovered from the ledger alone. Obtain those SQL files from an authoritative backup, deployment artifact, or operator-controlled source; do not invent replacements or mark history applied.
 
-## Proposed forward-only migration order
+## Current migration-order reconciliation — latest read-only ledger evidence 2026-12-04
 
-After the historical source gap is resolved and all reviewers approve, the currently proposed new migrations sort after the hosted maximum:
+A later read-only production inspection recorded **15 hosted migration-ledger entries**, with the latest version `20261116230833`. The 10-row table above is the historical 2026-11-14 snapshot; it is not a complete or current ledger export. The five historical SQL-source provenance gaps remain unresolved. Obtain the complete current ledger and authoritative SQL sources before planning production migration execution.
+
+**The previously proposed P0-B/P0-C/RPC timestamps are no longer forward-only against the later hosted ledger maximum.** The currently open branches contain:
 
 1. PR #17 P0-B canonical sports schema: `20261113120000_p0b_canonical_sports_leagues_teams.sql`
 2. PR #22 P0-C relational favorites: `20261114150000_p0c_relational_favorite_teams.sql`
 3. PR #22 transactional profile/favorites RPC: `20261114151000_p0_auth_rls_review_remediation.sql`
-4. PR #28 Cron timeout hardening: `20261114170000_rallyon_sync_games_schedule_timeout_v4.sql`
 
-P0-C must precede its transactional RPC migration. P0-B is independent of those profile migrations. The schedule migration is independent but must preserve the current Chicago-local daily guard.
+All three versions sort before the latest observed hosted version `20261116230833`. They remain unapplied in the inspected hosted ledger. Their uniqueness relative to one another is **not** sufficient to make them forward-only. Before production rollout, assign coordinated, unique versions later than the verified hosted maximum, preserving P0-C before its dependent RPC migration. Do not guess timestamps, rewrite hosted history, or mark migrations applied.
 
-This proposed sequence fixes the out-of-order timestamps for these new changes only. It does **not** solve the five missing historical SQL sources or other hosted/root version mismatches.
+PR #28's current branch has replaced its earlier v4 proposals with `20261117000000_rallyon_sync_games_schedule_timeout_v4.sql`, which sorts after the latest observed hosted maximum. It is still an open, unmerged PR. Its version must be included when assigning the final coordinated sequence and checking the actual combined root migration directory. The PR #17 and PR #22 branches still contain the pre-PR-#28 v4 filename until that separate change is integrated; rerun combined migration validation against the exact intended integration base after coordinating all filenames.
+
+P0-B is independent of the profile migrations. P0-C must precede its transactional RPC migration. The schedule migration is independent but must preserve the current Chicago-local daily guard.
+
+**Production remains NO-GO.** The timestamp correction above is a planning requirement, not authorization to alter or apply production migrations. The complete historical source gap, full ledger reconciliation, isolated combined replay, and independent review remain mandatory.
 
 ## Production P0-A / P0-C facts
 
