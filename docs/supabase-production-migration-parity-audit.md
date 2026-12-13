@@ -119,3 +119,19 @@ CI proves the tested local fixture contract. It does not establish missing migra
 - No production rows or secrets were copied into local fixtures.
 - All five relevant PRs remain open and unmerged.
 - Production rollout remains **NO-GO** until historical migration provenance and independent reviews are resolved.
+
+## Owner-supplied historical SQL evidence — cross-PR reconciliation (2026-12-13)
+
+PR #29 (`recovery/production-migration-parity-evidence`, head `36f2f17df292120684dc139c686f2d1ce455c41a`) now records owner-supplied SQL text for the five historically unlocated ledger entries:
+
+- `20261110231015 create_profiles_and_auth_triggers`
+- `20261111022535 venue_game_programming_claimed_owner_rls`
+- `20261111022546 20261110_venue_programming_claimed_operator_policies`
+- `20261111024400 schedule_sync_games_daily`
+- `20261111024425 add_sync_token_guard`
+
+The evidence is in `docs/recovered-migration-sql-evidence-2026-11-16.md` on PR #29. Its provenance is explicitly owner-supplied chat text, not an independently verified export of the original migration files. The sync-token guard evidence was initially partial and later supplemented with a SQL fragment; it still does not establish the complete original migration body or every historical side effect. Sensitive token/verifier values are redacted.
+
+Accordingly, the statement above that the five original files were not found in repository history remains accurate, but should not be interpreted as meaning no SQL evidence exists. **Original-file provenance and byte-for-byte parity remain unproven.** Do not copy these fragments into backdated migration files, mark hosted history repaired, or treat them as exact originals. Any reconstruction must be explicitly labelled, forward-only, reviewed against the current live catalog, and must preserve the existing hosted ledger.
+
+This PR #22 audit intentionally does not renumber P0-B/P0-C/RPC migrations based solely on the last reported ledger maximum. First obtain a fresh complete read-only hosted ledger and reconcile all source evidence; then coordinate unique forward-only versions across PR #17, PR #22, and the open PR #28 timeout migration. No production Supabase action is authorized by this documentation update.
