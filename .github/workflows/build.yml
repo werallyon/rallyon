@@ -2,7 +2,7 @@ name: RallyOn Build Check
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/dfw-game-day-special-provenance]
   pull_request:
     branches: [main]
 
@@ -73,6 +73,7 @@ jobs:
           cp supabase/migrations/20261117110000_create_venue_promotions.sql validation/dfw/supabase/migrations/
           cp supabase/migrations/20261118120000_create_venue_claim_requests.sql validation/dfw/supabase/migrations/
           cp supabase/migrations/20261118130000_secure_venue_claim_review.sql validation/dfw/supabase/migrations/
+          cp supabase/migrations/20261118140000_venue_promotion_provenance.sql validation/dfw/supabase/migrations/
 
       - name: Start isolated local Supabase stack
         run: supabase --workdir validation/dfw start
