@@ -53,3 +53,8 @@ test('fan offer cards preserve provenance and freshness instead of presenting so
   assert.ok(detail.includes('activePromo.source_url'));
   assert.ok(detail.includes('Checked'));
 });
+
+test('provenance migration ends immediately after its single transaction commit', () => {
+  assert.match(migration, /commit;\s*$/i);
+  assert.equal((migration.match(/\bcommit;/gi) || []).length, 1);
+});
