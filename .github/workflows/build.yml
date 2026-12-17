@@ -4,7 +4,6 @@ on:
   push:
     branches: [main, feat/dfw-game-day-special-provenance]
   pull_request:
-    branches: [main]
 
 jobs:
   build:
