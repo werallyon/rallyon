@@ -339,6 +339,7 @@ function RallyOnMain() {
             onSelectGame={handleSelectGame}
             onSelectVenue={handleSelectVenue}
             favoriteTeams={currentUser?.favoriteTeams}
+            marketName={activeMarket.name}
           />
         )}
 

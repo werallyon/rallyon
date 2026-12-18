@@ -1,10 +1,19 @@
 import { Venue, VenueGame, VenueGameProgramming } from '../types';
 import { supabase } from '../lib/supabaseClient';
 import { isDemoMode } from '../config/dataMode';
+import { SEEDED_MARKETS, SEEDED_CITIES } from '../data/marketsData';
 
 function mapVenue(row: any): Venue {
+  // Database market/city keys are UUIDs; the client market catalog uses stable slugs.
+  // Resolve the canonical slug back to the matching client market ID so market
+  // filtering and coverage scoring work with production venue rows.
+  const clientMarketId = SEEDED_MARKETS.find((market) => market.slug === row.market?.slug)?.id;
+  const clientCityId = SEEDED_CITIES.find((city) => city.name === row.city_ref?.name)?.id;
+
   return {
     id: row.id,
+    ...(clientMarketId ? { market_id: clientMarketId } : {}),
+    ...(clientCityId ? { city_id: clientCityId } : {}),
     isDemoData: Boolean(row.is_demo_data),
     name: row.name,
     address: row.address,
@@ -32,7 +41,10 @@ function mapVenue(row: any): Venue {
 
 export async function getVenues(): Promise<Venue[]> {
   if (!supabase) return [];
-  let query = supabase.from('venues').select('*').order('name');
+  let query = supabase
+    .from('venues')
+    .select('*, market:markets!venues_market_id_fkey(slug), city_ref:cities!venues_city_id_fkey(name)')
+    .order('name');
   if (!isDemoMode) query = query.eq('is_demo_data', false);
   const { data, error } = await query;
   if (error) throw error;
