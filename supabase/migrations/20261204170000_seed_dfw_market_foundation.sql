@@ -57,7 +57,7 @@ with dfw_market as (
 -- market-foundation / venue-directory migration order preserves foreign keys.
 dfw_cities(id, name, state, state_code, country, latitude, longitude, population) as (
   values
-    ('a0000000-0000-4000-8000-000000000001', 'Dallas, TX', 'Texas', 'TX', 'USA', 32.7767::double precision, -96.7970::double precision, null),
+    ('a0000000-0000-4000-8000-000000000001', 'Dallas, TX', 'Texas', 'TX', 'USA', 32.7767::double precision, -96.7970::double precision, 1403553),
     ('a0000000-0000-4000-8000-000000000002', 'Fort Worth, TX', 'Texas', 'TX', 'USA', 32.7555::double precision, -97.3308::double precision, 1043173),
     ('a0000000-0000-4000-8000-000000000003', 'Arlington, TX', 'Texas', 'TX', 'USA', 32.7357::double precision, -97.1081::double precision, 420028),
     ('a0000000-0000-4000-8000-000000000004', 'Plano, TX', 'Texas', 'TX', 'USA', 33.0198::double precision, -96.6989::double precision, 301320),
