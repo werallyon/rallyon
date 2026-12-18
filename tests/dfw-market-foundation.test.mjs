@@ -11,10 +11,13 @@ test('DFW migration creates a distinct preparing market without activating an em
   assert.match(migration, /'PREPARING'/);
   assert.doesNotMatch(migration, /insert into public\.venues/i);
   assert.match(migration, /on conflict \(slug\) do update/i);
+  assert.match(migration, /b2c1d8e4-7a6f-4d31-9c52-8f0a1e6b4d20/);
+  assert.match(migration, /on conflict \(id\) do update/i);
+  assert.equal((migration.match(/a0000000-0000-4000-8000-0000000000[0-9]{2}/g) ?? []).length, 28);
 });
 
 test('DFW market city list covers the principal Dallas-Fort Worth submarkets', () => {
-  for (const city of ['Dallas, TX', 'Fort Worth, TX', 'Arlington, TX', 'Plano, TX', 'Frisco, TX', 'Irving, TX', 'Grapevine, TX', 'Denton, TX', 'McKinney, TX', 'Grand Prairie, TX', 'Richardson, TX', 'Lewisville, TX', 'Addison, TX']) {
+  for (const city of ['Dallas, TX', 'Fort Worth, TX', 'Arlington, TX', 'Plano, TX', 'Frisco, TX', 'Irving, TX', 'Grapevine, TX', 'Denton, TX', 'McKinney, TX', 'Grand Prairie, TX', 'Richardson, TX', 'Lewisville, TX', 'Addison, TX', 'Garland, TX', 'Mesquite, TX', 'Carrollton, TX', 'Mansfield, TX', 'Bedford, TX', 'Euless, TX', 'Flower Mound, TX', 'Rowlett, TX', 'Rockwall, TX', 'Keller, TX', 'Southlake, TX', 'Duncanville, TX', 'DeSoto, TX', 'The Colony, TX', 'Aubrey, TX']) {
     assert.ok(migration.includes(city), `migration missing ${city}`);
     assert.ok(markets.includes(city), `local market seed missing ${city}`);
   }
