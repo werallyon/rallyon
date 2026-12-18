@@ -544,42 +544,6 @@ export const SEEDED_CITIES: City[] = [
     status: 'ACTIVE'
   },
   {
-    id: 'city_grapevine',
-    market_id: 'market_dfw',
-    name: 'Grapevine, TX',
-    state: 'Texas',
-    state_code: 'TX',
-    country: 'USA',
-    latitude: 32.9343,
-    longitude: -97.0781,
-    population: 52605,
-    status: 'ACTIVE'
-  },
-  {
-    id: 'city_denton',
-    market_id: 'market_dfw',
-    name: 'Denton, TX',
-    state: 'Texas',
-    state_code: 'TX',
-    country: 'USA',
-    latitude: 33.2148,
-    longitude: -97.1331,
-    population: 166258,
-    status: 'ACTIVE'
-  },
-  {
-    id: 'city_mckinney',
-    market_id: 'market_dfw',
-    name: 'McKinney, TX',
-    state: 'Texas',
-    state_code: 'TX',
-    country: 'USA',
-    latitude: 33.1972,
-    longitude: -96.6397,
-    population: 232291,
-    status: 'ACTIVE'
-  },
-  {
     id: 'city_grand_prairie',
     market_id: 'market_dfw',
     name: 'Grand Prairie, TX',
@@ -589,6 +553,30 @@ export const SEEDED_CITIES: City[] = [
     latitude: 32.746,
     longitude: -96.9978,
     population: 216881,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_garland',
+    market_id: 'market_dfw',
+    name: 'Garland, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9126,
+    longitude: -96.6389,
+    population: 246000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_mesquite',
+    market_id: 'market_dfw',
+    name: 'Mesquite, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.7668,
+    longitude: -96.5992,
+    population: 150000,
     status: 'ACTIVE'
   },
   {
@@ -604,6 +592,30 @@ export const SEEDED_CITIES: City[] = [
     status: 'ACTIVE'
   },
   {
+    id: 'city_mckinney',
+    market_id: 'market_dfw',
+    name: 'McKinney, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.1972,
+    longitude: -96.6397,
+    population: 232291,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_denton',
+    market_id: 'market_dfw',
+    name: 'Denton, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.2148,
+    longitude: -97.1331,
+    population: 166258,
+    status: 'ACTIVE'
+  },
+  {
     id: 'city_lewisville',
     market_id: 'market_dfw',
     name: 'Lewisville, TX',
@@ -613,6 +625,30 @@ export const SEEDED_CITIES: City[] = [
     latitude: 33.0462,
     longitude: -96.9942,
     population: 142060,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_grapevine',
+    market_id: 'market_dfw',
+    name: 'Grapevine, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9343,
+    longitude: -97.0781,
+    population: 52605,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_carrollton',
+    market_id: 'market_dfw',
+    name: 'Carrollton, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9756,
+    longitude: -96.8899,
+    population: 135000,
     status: 'ACTIVE'
   },
   {
@@ -627,8 +663,152 @@ export const SEEDED_CITIES: City[] = [
     population: 17876,
     status: 'ACTIVE'
   },
+  {
+    id: 'city_mansfield',
+    market_id: 'market_dfw',
+    name: 'Mansfield, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.5632,
+    longitude: -97.1417,
+    population: 78000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_bedford',
+    market_id: 'market_dfw',
+    name: 'Bedford, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.8440,
+    longitude: -97.1431,
+    population: 50000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_euless',
+    market_id: 'market_dfw',
+    name: 'Euless, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.8371,
+    longitude: -97.0819,
+    population: 61000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_flower_mound',
+    market_id: 'market_dfw',
+    name: 'Flower Mound, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0146,
+    longitude: -97.0969,
+    population: 80000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_rowlett',
+    market_id: 'market_dfw',
+    name: 'Rowlett, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9029,
+    longitude: -96.5639,
+    population: 62000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_rockwall',
+    market_id: 'market_dfw',
+    name: 'Rockwall, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9312,
+    longitude: -96.4597,
+    population: 50000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_keller',
+    market_id: 'market_dfw',
+    name: 'Keller, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9346,
+    longitude: -97.2517,
+    population: 46000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_southlake',
+    market_id: 'market_dfw',
+    name: 'Southlake, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.9412,
+    longitude: -97.1342,
+    population: 31000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_duncanville',
+    market_id: 'market_dfw',
+    name: 'Duncanville, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.6518,
+    longitude: -96.9083,
+    population: 40000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_desoto',
+    market_id: 'market_dfw',
+    name: 'DeSoto, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 32.5899,
+    longitude: -96.8570,
+    population: 56000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_the_colony',
+    market_id: 'market_dfw',
+    name: 'The Colony, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.0890,
+    longitude: -96.8860,
+    population: 48000,
+    status: 'ACTIVE'
+  },
+  {
+    id: 'city_aubrey',
+    market_id: 'market_dfw',
+    name: 'Aubrey, TX',
+    state: 'Texas',
+    state_code: 'TX',
+    country: 'USA',
+    latitude: 33.3043,
+    longitude: -96.9860,
+    population: 18000,
+    status: 'ACTIVE'
+  },
 
-  // Houston Cities
+// Houston Cities
   {
     id: 'city_houston',
     market_id: 'market_houston',
