@@ -14,7 +14,7 @@ test('DFW migration creates a distinct preparing market without activating an em
   assert.match(migration, /b2c1d8e4-7a6f-4d31-9c52-8f0a1e6b4d20/);
   assert.match(migration, /on conflict \(id\) do update/i);
   assert.equal((migration.match(/a0000000-0000-4000-8000-0000000000[0-9]{2}/g) ?? []).length, 28);
-  assert.equal((migration.match(/, \\d+\\)/g) ?? []).length, 13, '2026 NCTCOG population estimates should be present for all 13 principal cities');
+  assert.equal((migration.match(/, \d+\)/g) ?? []).length, 13, '2026 NCTCOG population estimates should be present for all 13 principal cities');
 });
 
 test('DFW market city list covers the principal Dallas-Fort Worth submarkets', () => {
