@@ -39,6 +39,52 @@ This is a source-backed discovery shortlist, **not production venue data**. None
 - Candidate fit: North Dallas / Addison / Carrollton coverage.
 - Sources: [official site and location details](https://www.benderssportsandspirits.com/)
 
+## Dallas core / Uptown / Victory Park
+
+These are additional discovery candidates surfaced by Visit Dallas and then cross-checked against current official venue pages. They are **candidate records only**: confirm the precise Google Place ID, address, geocode, operating status and venue-specific game details before import.
+
+### The Owners Box
+- Address: 555 S Lamar St, Dallas, TX 75202 (Omni Dallas Hotel).
+- Official venue page describes it as a downtown sports bar with multiple screens and a 16-foot viewing wall; its hours are explicitly subject to change.
+- Candidate fit: downtown hotel/convention district and large-screen game viewing.
+- Sources: [official Omni venue page](https://www.omnihotels.com/hotels/dallas/dining/restaurants-on-lamar/the-owners-box), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
+### Backyard Dallas
+- Address: 503 N Good Latimer Expy, Dallas, TX 75204.
+- Official site describes a 12,500-square-foot climate-controlled indoor/outdoor venue with 40+ TVs, three LED screens and a sports section covering basketball, hockey, football and baseball.
+- Candidate fit: large groups, outdoor/indoor game viewing and event-led discovery.
+- Sources: [official venue site](https://backyarddallas.com/), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
+### Happiest Hour
+- Address: 2616 Olive St, Dallas, TX 75201.
+- Official site describes 40+ TVs and maintains a sports calendar and event calendar. Its currently published happy hour is Monday–Friday, 4–6 PM; this is a recurring offer, not a game-specific special.
+- Candidate fit: Uptown rooftop/patio viewing and current sports-calendar source.
+- Sources: [official venue site](https://www.happiesthourdallas.com/), [Visit Dallas sports-bar guide](https://www.visitdallas.com/blog/nighttime-buzz-sports-bars/)
+
+### Frankie's Downtown
+- Address: 1303 Main St, Dallas, TX 75202.
+- Official site identifies the business as a sports bar, publishes a sports guide and daily specials, and lists current location hours. Any special must still be checked for its exact valid dates and terms.
+- Candidate fit: downtown sports viewing and potentially useful venue-published schedule/specials sources.
+- Sources: [official venue site](https://www.frankiesbar.com/), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
+### Hero by HG
+- Address: 3090 Nowitzki Way, Dallas, TX 75219.
+- Official site describes a 24,000+ sq. ft. sports bar/restaurant next to the American Airlines Center, with six full-service bars, a 24-foot HD screen and arcade games.
+- Candidate fit: Victory Park, arena-adjacent groups and major televised events.
+- Sources: [official venue site](https://www.herobyhg.com/), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
+### Lucky Dog Saloon
+- Address: 2701 Cedar Springs Rd, Dallas, TX 75201.
+- Official site confirms the Uptown location and current published operating hours. The visitor-bureau guide lists it among Dallas game-watching venues; verify current sports coverage and audio with the venue before recording those attributes.
+- Candidate fit: Uptown neighborhood coverage; lower-confidence sports specialization until venue confirmation.
+- Sources: [official venue site](https://www.luckydogsaloon.dog/), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
+### Mayer's Garden
+- Address: 2422 N Henderson Ave, Dallas, TX 75206.
+- Official site calls it a neighborhood hangout and says it is a place to catch a game; it publishes current hours and recurring happy-hour terms. Treat the happy hour as recurring, not game-specific.
+- Candidate fit: Knox-Henderson neighborhood coverage and casual game viewing.
+- Sources: [official venue site](https://www.mayersgardendallas.com/), [Visit Dallas watch guide](https://www.visitdallas.com/blog/where-to-watch-fifa-world-cup-2026-matches-in-dallas/)
+
 ## Fort Worth
 
 ### Buffalo Bros Sundance Square
