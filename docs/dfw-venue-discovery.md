@@ -1,6 +1,6 @@
 # DFW venue discovery — research candidates
 
-Last reviewed: 2026-12-15
+Last reviewed: 2026-12-20
 
 This is a source-backed discovery shortlist, **not production venue data**. None of these candidates should be imported until the canonical Google Place ID, current geocoded address, coordinate validity, operating status, deduplication and source freshness have been checked.
 
