@@ -401,6 +401,7 @@ function RallyOnMain() {
       />
 
       <RallyOnConcierge
+        marketId={activeMarket.id}
         marketName={activeMarket.name}
         city={currentCity}
         favoriteTeams={currentUser?.favoriteTeams?.map((team) => team.name) || []}
