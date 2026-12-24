@@ -14,7 +14,7 @@ export type RallyOnAIResponse = {
 };
 
 export async function askRallyOnAI(input:
-  | { mode: 'concierge'; message: string; marketName: string; city: string; favoriteTeams: string[] }
+  | { mode: 'concierge'; message: string; marketId: string; marketName: string; city: string; favoriteTeams: string[] }
   | { mode: 'venue_marketing'; venueId: string; objective: string }
 ): Promise<RallyOnAIResponse> {
   if (!supabase) throw new Error('RallyOn is not connected to its data service.');
