@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { MessageCircle, Send, Sparkles, X, MapPin, Loader2 } from 'lucide-react';
 import { askRallyOnAI, RallyOnAIRecommendation } from '../services/rallyOnAIService';
 
-interface RallyOnConciergeProps { marketName: string; city: string; favoriteTeams: string[]; }
+interface RallyOnConciergeProps { marketId: string; marketName: string; city: string; favoriteTeams: string[]; }
 
-export const RallyOnConcierge: React.FC<RallyOnConciergeProps> = ({ marketName, city, favoriteTeams }) => {
+export const RallyOnConcierge: React.FC<RallyOnConciergeProps> = ({ marketId, marketName, city, favoriteTeams }) => {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,7 @@ export const RallyOnConcierge: React.FC<RallyOnConciergeProps> = ({ marketName, 
     if (!question || busy) return;
     setBusy(true); setError(''); setAnswer(''); setRecommendations([]); setConfidence(''); setMessage('');
     try {
-      const result = await askRallyOnAI({ mode: 'concierge', message: question, marketName, city, favoriteTeams });
+      const result = await askRallyOnAI({ mode: 'concierge', message: question, marketId, marketName, city, favoriteTeams });
       setAnswer(result.message); setRecommendations(result.recommendations || []); setConfidence(result.confidence_note || '');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'RallyOn AI is unavailable right now.');
