@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Loader2, Sparkles } from 'lucide-react';
 import { askRallyOnAI, RallyOnAIDraft } from '../../services/rallyOnAIService';
 import { Venue } from '../../types';
+import { useAuth } from '../../context/AuthContext';
 
 export const VenueAIMarketingAssistant: React.FC<{ venue: Venue }> = ({ venue }) => {
   const [objective, setObjective] = useState('Help promote our venue for upcoming sports fans this week.');
@@ -24,6 +25,8 @@ export const VenueAIMarketingAssistant: React.FC<{ venue: Venue }> = ({ venue })
     try { await navigator.clipboard.writeText(`${draft.title}\n\n${draft.body}`); }
     catch { setError('Clipboard access was unavailable. Select and copy the draft manually.'); }
   };
+
+  if (!isVerifiedOwner) return <section className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5 space-y-2"><h2 className="text-base font-black text-white">AI Marketing Studio is locked</h2><p className="text-sm text-neutral-400">This tool is available after this venue is claimed and the signed-in account is verified as its owner.</p></section>;
 
   return <section className="space-y-5">
     <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-neutral-900 p-5 space-y-3">
