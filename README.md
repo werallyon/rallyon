@@ -24,6 +24,27 @@ Set these client-side variables in `.env.local`:
 
 Never put a Supabase secret/service-role key or the sports sync token in frontend code or commit them to the repository.
 
+## RallyOn AI
+
+The AI Concierge and Venue AI Marketing Studio run through the authenticated Supabase Edge Function named `rallyon-ai`.
+
+Required Supabase Function secret:
+- `GEMINI_API_KEY` — stored only in Supabase Function secrets; never add it to a browser environment variable or source control.
+
+Optional Function secret:
+- `RALLYON_AI_MODEL` — Gemini model identifier; defaults to `gemini-2.5-flash`.
+
+The function uses the caller's JWT and existing Row Level Security policies to read venue, game, and confirmed venue/game programming context. Business marketing requests additionally verify the authenticated user against the claimed venue owner. The function only returns content drafts; it does not publish promotions or write business content.
+
+Deploy only after validating the RallyOn Supabase project and RLS in an isolated environment:
+
+```bash
+supabase functions deploy rallyon-ai --project-ref <RALLYON_PROJECT_REF>
+supabase secrets set GEMINI_API_KEY=<YOUR_GEMINI_API_KEY> --project-ref <RALLYON_PROJECT_REF>
+```
+
+Do not use the roofing CRM Supabase project for RallyOn. Do not deploy or set production secrets until the RallyOn project account is connected and the owner explicitly authorizes rollout.
+
 ## Production Sports Ingestion
 
 **The single scheduled production ingestion path is:**
