@@ -82,7 +82,7 @@ Deno.serve(async (req: Request) => {
 
       const [venues, games, programming] = await Promise.all([
         readRows<JsonRecord>(`${base}/rest/v1/venues?select=id,name,address,city,state,categories,atmosphere,features,venue_truth,latitude,longitude,claimed,reliability_score&is_demo_data=eq.false&market_id=eq.${enc(marketId)}&limit=120`, anonKey, accessToken),
-        readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,sport,event_type,home_team,away_team,start_time,status,broadcast_network,broadcast,last_updated&start_time=gte.${enc(now)}&order=start_time.asc&limit=100`, anonKey, accessToken),
+        readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,sport,event_type,home_team,away_team,start_time,status,broadcast_network,broadcast,last_updated&status=in.(UPCOMING,LIVE,HALFTIME,DELAYED)&order=start_time.asc&limit=100`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/venue_game_programming?select=venue_id,game_id,status,network,audio_on,screen,source_type,source_url,verified_at,start_time,end_time,verification_notes&status=in.(CONFIRMED,GAME_ON)&limit=250`, anonKey, accessToken),
       ]);
 
@@ -102,7 +102,7 @@ Deno.serve(async (req: Request) => {
       );
       if (!venueRows.length) return respond({ error: "Only the verified owner of a claimed venue can use its AI Marketing Studio." }, 403);
       const [games, programming] = await Promise.all([
-        readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,home_team,away_team,start_time,status,broadcast_network&start_time=gte.${enc(now)}&order=start_time.asc&limit=60`, anonKey, accessToken),
+        readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,home_team,away_team,start_time,status,broadcast_network&status=in.(UPCOMING,LIVE,HALFTIME,DELAYED)&order=start_time.asc&limit=60`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/venue_game_programming?select=venue_id,game_id,status,network,audio_on,screen,source_type,source_url,verified_at,start_time,end_time,verification_notes&venue_id=eq.${enc(venueId)}&status=in.(CONFIRMED,GAME_ON)&limit=80`, anonKey, accessToken),
       ]);
       context = { current_time: now, venue: venueRows[0], upcoming_games: games, verified_programming: programming.filter((p) => games.some((g) => String(g.id) === String(p.game_id))), marketing_objective: objective };
