@@ -75,21 +75,22 @@ Deno.serve(async (req: Request) => {
       const message = cleanText(input.message, 1200);
       if (message.length < 3) return respond({ error: "Tell RallyOn a little more about what you're looking for." }, 400);
       const city = cleanText(input.city, 100);
+      const marketId = cleanText(input.marketId, 120);
+      if (!marketId) return respond({ error: "Choose a RallyOn market before using AI Concierge." }, 400);
       const marketName = cleanText(input.marketName, 100);
       const favoriteTeams = Array.isArray(input.favoriteTeams) ? input.favoriteTeams.filter((v): v is string => typeof v === "string").slice(0, 20) : [];
 
       const [venues, games, programming] = await Promise.all([
-        readRows<JsonRecord>(`${base}/rest/v1/venues?select=id,name,address,city,state,categories,atmosphere,features,venue_truth,latitude,longitude,claimed,reliability_score&is_demo_data=eq.false&limit=120`, anonKey, accessToken),
+        readRows<JsonRecord>(`${base}/rest/v1/venues?select=id,name,address,city,state,categories,atmosphere,features,venue_truth,latitude,longitude,claimed,reliability_score&is_demo_data=eq.false&market_id=eq.${enc(marketId)}&limit=120`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,sport,event_type,home_team,away_team,start_time,status,broadcast_network,broadcast,last_updated&start_time=gte.${enc(now)}&order=start_time.asc&limit=100`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/venue_game_programming?select=venue_id,game_id,status,network,audio_on,screen,source_type,source_url,verified_at,start_time,end_time,verification_notes&status=in.(CONFIRMED,GAME_ON)&limit=250`, anonKey, accessToken),
       ]);
 
-      const cityLower = city.toLowerCase();
-      const marketVenues = city ? venues.filter((v) => String(v.city || "").toLowerCase().includes(cityLower)) : venues;
+      const marketVenues = venues;
       const venueIds = new Set(marketVenues.map((v) => String(v.id)));
       const gameIds = new Set(games.map((g) => String(g.id)));
       const verifiedProgramming = programming.filter((p) => venueIds.has(String(p.venue_id)) && gameIds.has(String(p.game_id)));
-      context = { market: marketName, city, current_time: now, user_favorite_teams: favoriteTeams, venues: marketVenues, upcoming_games: games, verified_venue_game_programming: verifiedProgramming };
+      context = { market_id: marketId, market: marketName, city, current_time: now, user_favorite_teams: favoriteTeams, venues: marketVenues, upcoming_games: games, verified_venue_game_programming: verifiedProgramming };
       input.message = message;
     } else {
       const venueId = cleanText(input.venueId, 120);
