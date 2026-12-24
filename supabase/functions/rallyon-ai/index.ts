@@ -76,21 +76,35 @@ Deno.serve(async (req: Request) => {
       if (message.length < 3) return respond({ error: "Tell RallyOn a little more about what you're looking for." }, 400);
       const city = cleanText(input.city, 100);
       const marketId = cleanText(input.marketId, 120);
-      if (!marketId) return respond({ error: "Choose a RallyOn market before using AI Concierge." }, 400);
+      const marketLatitude = Number(input.marketLatitude);
+      const marketLongitude = Number(input.marketLongitude);
+      const marketRadius = Number(input.marketRadius);
+      if (!marketId || !Number.isFinite(marketLatitude) || !Number.isFinite(marketLongitude) || !Number.isFinite(marketRadius) || marketRadius <= 0 || marketRadius > 250) return respond({ error: "Choose a valid RallyOn market before using AI Concierge." }, 400);
       const marketName = cleanText(input.marketName, 100);
       const favoriteTeams = Array.isArray(input.favoriteTeams) ? input.favoriteTeams.filter((v): v is string => typeof v === "string").slice(0, 20) : [];
 
       const [venues, games, programming] = await Promise.all([
-        readRows<JsonRecord>(`${base}/rest/v1/venues?select=id,name,address,city,state,categories,atmosphere,features,venue_truth,latitude,longitude,claimed,reliability_score&is_demo_data=eq.false&market_id=eq.${enc(marketId)}&limit=120`, anonKey, accessToken),
+        readRows<JsonRecord>(`${base}/rest/v1/venues?select=id,name,address,city,state,categories,atmosphere,features,venue_truth,latitude,longitude,claimed,reliability_score&is_demo_data=eq.false&limit=300`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/games?select=id,league,sport,event_type,home_team,away_team,start_time,status,broadcast_network,broadcast,last_updated&status=in.(UPCOMING,LIVE,HALFTIME,DELAYED)&order=start_time.asc&limit=100`, anonKey, accessToken),
         readRows<JsonRecord>(`${base}/rest/v1/venue_game_programming?select=venue_id,game_id,status,network,audio_on,screen,source_type,source_url,verified_at,start_time,end_time,verification_notes&status=in.(CONFIRMED,GAME_ON)&limit=250`, anonKey, accessToken),
       ]);
 
-      const marketVenues = venues;
+      const distanceMiles = (lat: number, lon: number) => {
+        const radians = (value: number) => value * Math.PI / 180;
+        const dLat = radians(lat - marketLatitude);
+        const dLon = radians(lon - marketLongitude);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(radians(marketLatitude)) * Math.cos(radians(lat)) * Math.sin(dLon / 2) ** 2;
+        return 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      };
+      const marketVenues = venues.filter((v) => {
+        const lat = Number(v.latitude);
+        const lon = Number(v.longitude);
+        return Number.isFinite(lat) && Number.isFinite(lon) && distanceMiles(lat, lon) <= marketRadius;
+      });
       const venueIds = new Set(marketVenues.map((v) => String(v.id)));
       const gameIds = new Set(games.map((g) => String(g.id)));
       const verifiedProgramming = programming.filter((p) => venueIds.has(String(p.venue_id)) && gameIds.has(String(p.game_id)));
-      context = { market_id: marketId, market: marketName, city, current_time: now, user_favorite_teams: favoriteTeams, venues: marketVenues, upcoming_games: games, verified_venue_game_programming: verifiedProgramming };
+      context = { market_id: marketId, market: marketName, city, market_radius_miles: marketRadius, current_time: now, user_favorite_teams: favoriteTeams, venues: marketVenues, upcoming_games: games, verified_venue_game_programming: verifiedProgramming };
       input.message = message;
     } else {
       const venueId = cleanText(input.venueId, 120);
