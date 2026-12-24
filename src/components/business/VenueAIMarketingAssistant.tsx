@@ -5,6 +5,8 @@ import { Venue } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 
 export const VenueAIMarketingAssistant: React.FC<{ venue: Venue }> = ({ venue }) => {
+  const { currentUser } = useAuth();
+  const isVerifiedOwner = Boolean(currentUser?.id && venue.claimed && venue.claimedByUserId === currentUser.id);
   const [objective, setObjective] = useState('Help promote our venue for upcoming sports fans this week.');
   const [drafts, setDrafts] = useState<RallyOnAIDraft[]>([]);
   const [message, setMessage] = useState('');
