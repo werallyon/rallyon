@@ -403,6 +403,9 @@ function RallyOnMain() {
       <RallyOnConcierge
         marketId={activeMarket.id}
         marketName={activeMarket.name}
+        marketLatitude={activeMarket.latitude}
+        marketLongitude={activeMarket.longitude}
+        marketRadius={activeMarket.radius}
         city={currentCity}
         favoriteTeams={currentUser?.favoriteTeams?.map((team) => team.name) || []}
       />
