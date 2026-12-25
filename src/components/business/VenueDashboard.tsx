@@ -947,8 +947,7 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
             {isDatabaseVenue ? (
               <div className="p-6 text-center bg-neutral-900 rounded-3xl border border-neutral-800 space-y-2">
                 <h3 className="text-sm font-black text-white">Production check-ins are not connected yet</h3>
-                <p className="text-xs text-neutral-400">A verified, rotating venue QR token is not available for this production venue.
-        // Promotions for database venues load from the database instead. No demo token is shown.</p>
+                <p className="text-xs text-neutral-400">A verified, rotating venue QR token is not available for this production venue. No demo token is shown.</p>
               </div>
             ) : (
             <div className="p-5 rounded-3xl bg-neutral-900 border border-neutral-800 text-center space-y-3">
@@ -1021,7 +1020,7 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
                   <span className="text-xs font-black text-amber-400 block">{isDatabaseVenue ? 'Subscription details unavailable' : 'PRO VENUE TIER'}</span>
                   <p className="text-[11px] text-neutral-400">{isDatabaseVenue ? 'Production billing and entitlements are not connected to this workspace.' : 'Unlimited programming, promotions, and real-time crowd analytics.'}</p>
                 </div>
-                {(
+                {!isDatabaseVenue && (
                   <span className="px-2 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     ACTIVE
                   </span>
