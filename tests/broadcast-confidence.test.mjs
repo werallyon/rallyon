@@ -7,10 +7,10 @@ const intelligence = readFileSync(new URL('../src/components/sports/GameIntellig
 const home = readFileSync(new URL('../src/components/HomeScreen.tsx', import.meta.url), 'utf8');
 
 test('missing ESPN broadcast metadata remains unknown instead of defaulting to ESPN', () => {
-  assert.match(provider, /const rawBroadcast = competition\.broadcasts\?\.\[0\]\?\.names\?\.\[0\];/);
+  assert.match(provider, /const rawBroadcast = \[\.\.\.new Set\(broadcastNames\)\]\.join\(', '\);/);
   assert.doesNotMatch(provider, /competition\.broadcasts\?\.\[0\].*\|\|\s*'ESPN'/);
-  assert.match(provider, /if \(rawBroadcast && netUpper\)/);
-  assert.match(provider, /broadcast = \{/);
+  assert.match(provider, /const broadcast: BroadcastIntelligence \| undefined = rawBroadcast/);
+  assert.match(provider, /: undefined;/);
 });
 
 test('incomplete ESPN events are rejected instead of receiving fabricated identity, time, or venue values', () => {
@@ -27,7 +27,7 @@ test('provider does not infer streaming subscriptions from network names', () =>
 });
 
 test('over-the-air classification requires an exact broadcast network name', () => {
-  assert.match(provider, /\^\(ABC\|FOX\|CBS\|NBC\)\$/);
+  assert.match(provider, /\['ABC', 'CBS', 'FOX', 'NBC'\]\.includes\(name\)/);
   assert.doesNotMatch(provider, /netUpper\.includes\('FOX'\)/);
 });
 
