@@ -39,6 +39,7 @@ import { marketService } from './services/marketService';
 import { getVenues, getVenueGameProgramming, getFavoriteVenueIds, toggleVenueFavorite } from './services/venueService';
 import { getStoredGames } from './services/gameService';
 import { sortGamesByFavorites, isFavoriteTeamGame } from './services/teamPreferenceService';
+import { requestUserLocation } from './services/locationService';
 
 type AuthView = 'WELCOME' | 'SIGN_IN' | 'SIGN_UP' | 'FORGOT_PASSWORD';
 
@@ -53,6 +54,7 @@ function RallyOnMain() {
   const [currentCity, setCurrentCity] = useState(
     marketService.getActiveMarket().name
   );
+  const [resolvedCityId, setResolvedCityId] = useState<string | null>(null);
 
   // Intent defaults to user preference or HIGH_ENERGY
   const [currentIntent, setCurrentIntent] = useState<UserIntent>(() => {
@@ -82,6 +84,33 @@ function RallyOnMain() {
   const [games, setGames] = useState<SportsGame[]>([]);
   const [dbVenues, setDbVenues] = useState<Venue[] | null>(() => isDemoMode ? null : []);
   const [dbVenueGames, setDbVenueGames] = useState<VenueGame[]>([]);
+  const [detectedLocation, setDetectedLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+
+  // Automatically request location once the authenticated app is ready. This is
+  // browser permission based; RallyOn does not continuously track the user.
+  useEffect(() => {
+    if (isDemoMode || authState !== 'AUTHENTICATED_ONBOARDING_COMPLETE') return;
+
+    let mounted = true;
+    requestUserLocation()
+      .then(({ location }) => {
+        if (!mounted) return;
+        setDetectedLocation({ latitude: location.latitude, longitude: location.longitude });
+        const resolvedLocation = marketService.detectLocationFromCoordinates(
+          location.latitude,
+          location.longitude
+        );
+        marketService.setActiveMarket(resolvedLocation.market.id);
+        if (resolvedLocation.city) {
+          setCurrentCity(resolvedLocation.city.name);
+        }
+      })
+      .catch(() => {
+        // Location is optional. Manual market/city selection remains available.
+      });
+
+    return () => { mounted = false; };
+  }, [authState]);
 
   // Load authoritative Supabase venue data. Empty/error states stay empty in production.
   useEffect(() => {
@@ -112,12 +141,26 @@ function RallyOnMain() {
       .catch((error) => console.warn('Supabase favorites unavailable; using profile favorites.', error));
   }, [currentUser?.id]);
 
+  // Resolve the user's saved coordinates into the authoritative market/city context.
+  // This keeps location propagation deterministic while preserving explicit market selection.
+  useEffect(() => {
+    const latitude = currentUser?.latitude;
+    const longitude = currentUser?.longitude;
+    if (latitude == null || longitude == null) return;
+
+    const resolved = marketService.detectLocationFromCoordinates(latitude, longitude);
+    marketService.setActiveMarket(resolved.market.id);
+    setResolvedCityId(resolved.city?.id ?? null);
+    setCurrentCity(resolved.city?.name ?? resolved.market.name);
+  }, [currentUser?.latitude, currentUser?.longitude]);
+
   // Subscribe to marketService for active market changes
   useEffect(() => {
     const unsub = marketService.subscribe(() => {
       const current = marketService.getActiveMarket();
       setActiveMarket(current);
       setCurrentCity(current.name);
+      setResolvedCityId(null);
     });
     return unsub;
   }, []);
@@ -125,20 +168,27 @@ function RallyOnMain() {
   // Filter venues for active market ecosystem (Market -> City -> Venue)
   const marketVenues = useMemo(() => {
     const sourceVenues = dbVenues ?? (isDemoMode ? SEEDED_VENUES : []);
-    const filtered = marketService.filterVenuesByMarket(
-      sourceVenues,
-      activeMarket.id
-    );
-    return filtered;
-  }, [activeMarket.id, dbVenues]);
+    const marketFiltered = marketService.filterVenuesByMarket(sourceVenues, activeMarket.id);
 
-  // User coordinate (from user model or default to active market center)
+    // City is an explicit child of the active market. If a city has been resolved
+    // from the user's coordinates, prefer venues assigned to that city; retain the
+    // market-wide set when no city assignment exists so valid venues are not lost.
+    if (!resolvedCityId) return marketFiltered;
+    const cityFiltered = marketFiltered.filter((venue) => venue.city_id === resolvedCityId);
+    return cityFiltered.length > 0 ? cityFiltered : marketFiltered;
+  }, [activeMarket.id, resolvedCityId, dbVenues]);
+
+  // Prefer the freshly detected browser location, then the user's stored
+  // coordinates, and finally the active market center as a non-personal fallback.
   const userLocation = useMemo(() => {
-    if (currentUser?.latitude && currentUser?.longitude) {
+    if (detectedLocation) {
+      return { lat: detectedLocation.latitude, lon: detectedLocation.longitude };
+    }
+    if (currentUser?.latitude != null && currentUser?.longitude != null) {
       return { lat: currentUser.latitude, lon: currentUser.longitude };
     }
     return { lat: activeMarket.latitude, lon: activeMarket.longitude };
-  }, [currentUser?.latitude, currentUser?.longitude, activeMarket]);
+  }, [detectedLocation, currentUser?.latitude, currentUser?.longitude, activeMarket]);
 
   // Supabase Cron owns production ingestion; the browser only reads stored games.
   useEffect(() => {
@@ -162,7 +212,7 @@ function RallyOnMain() {
             );
             if (favAny) return favAny;
           }
-          return data.find((g) => g.status === 'LIVE') || data[0] || null;
+          return data.find((g) => g.status === 'LIVE' || g.status === 'HALFTIME') || data[0] || null;
         }
         return data.find((g) => g.id === currentSelected.id) || currentSelected;
       });
@@ -301,7 +351,10 @@ function RallyOnMain() {
     <div className="min-h-screen bg-neutral-950 text-neutral-100">
       <Header
         currentCity={currentCity}
-        onCityChange={setCurrentCity}
+        onCityChange={(city) => {
+          setCurrentCity(city);
+          setResolvedCityId(null);
+        }}
         isSimulating={isSimulating}
         onToggleSimulation={() => {
           signalEngine.toggleSimulation();
@@ -319,6 +372,7 @@ function RallyOnMain() {
             currentIntent={currentIntent}
             onSelectIntent={setCurrentIntent}
             rankedVenues={rankedVenues}
+            venueGames={venueGames}
             savedVenueIds={savedVenueIds}
             onToggleSave={handleToggleSave}
             onSelectVenue={handleSelectVenue}
@@ -396,8 +450,7 @@ function RallyOnMain() {
       <Navigation
         currentTab={currentTab}
         onTabSelect={setCurrentTab}
-        liveBadgeCount={games.filter((g) => g.status === 'LIVE').length}
-        friendActivityCount={presences.length}
+        liveBadgeCount={games.filter((g) => g.status === 'LIVE' || g.status === 'HALFTIME').length}
       />
 
       {selectedVenue && selectedVenueMatch && (

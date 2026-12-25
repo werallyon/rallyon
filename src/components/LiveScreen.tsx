@@ -384,7 +384,7 @@ export const LiveScreen: React.FC<LiveScreenProps> = ({
                   <div className="mt-3 pt-2.5 border-t border-neutral-800/80 flex items-center justify-between text-xs">
                     <span className="text-emerald-400 font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      GAME ON at {confirmedVenues.length} Austin venues
+                      GAME ON at {confirmedVenues.length} local venues
                     </span>
                     <span className="text-amber-400 font-bold group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                       Find Venues →
