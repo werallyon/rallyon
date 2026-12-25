@@ -33,7 +33,7 @@ test('DFW city seeds are merged into existing local storage rather than hidden b
   assert.match(marketsData, /id: 'city_aubrey'[\s\S]*market_id: 'market_dfw'/);
   assert.match(marketsData, /id: 'city_mesquite'[\s\S]*market_id: 'market_dfw'/);
   assert.match(marketService, /const parsedCities: City\[\] = storedCities \? JSON\.parse\(storedCities\) : \[\]/);
-  assert.match(marketService, /SEEDED_CITIES\.filter\(\(seeded\) => !parsedCities\.some\(\(stored\) => stored\.id === seeded\.id\)\)/);
+  assert.match(marketService, /SEEDED_CITIES\.filter\(\(city\) => !storedCityIds\.has\(city\.id\)\)/);
 });
 
 test('DFW directory seed contains real unclaimed venues without fabricated game programming or venue truth', () => {
@@ -75,7 +75,7 @@ test('fan-facing Home, Search and Live screens are market-neutral rather than Au
   assert.doesNotMatch(search, /Austin|South Lamar/);
   assert.match(search, /Popular Searches/);
   assert.doesNotMatch(live, /Austin/);
-  assert.match(live, /GAME ON at \{confirmedVenues\.length\} venues/);
+  assert.match(live, /GAME ON at \{confirmedVenues\.length\} local venues/);
 });
 
 test('database venue mapping preserves market/city IDs and safely defaults empty JSON truth objects', () => {
