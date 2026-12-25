@@ -35,13 +35,11 @@ test('venue profile editing never reports a save when no persistence callback ex
   assert.doesNotMatch(dashboard, /if \(onUpdateVenue\) onUpdateVenue\(updated\);\s*showToast\('Venue Truth & Profile saved successfully\.'/);
 });
 
-test('database-backed venues never hydrate demo promotions, sponsorships, or analytics', () => {
-  assert.match(dashboard, /if \(isDatabaseVenue\) \{[\s\S]*setPromotions\(\[\]\);[\s\S]*setSponsorships\(\[\]\);[\s\S]*setAnalytics\(null\);[\s\S]*return;/);
+test('database-backed venues load promotions from the database and never hydrate demo sponsorships or analytics', () => {
+  assert.match(dashboard, /if \(isDatabaseVenue\) \{[\s\S]*setSponsorships\(\[\]\);[\s\S]*setAnalytics\(null\);[\s\S]*getVenuePromotions\(venue\.id, true\)[\s\S]*return;/);
   assert.match(dashboard, /isDatabaseVenue \? \(\) => undefined : businessVenueService\.subscribe/);
-  assert.match(dashboard, /Production promotions are not connected yet/);
   assert.match(dashboard, /Production sponsorship management and campaign reporting are not connected yet/);
-  assert.match(dashboard, /!isDatabaseVenue && showNewPromoModal/);
-  assert.match(dashboard, /if \(isDatabaseVenue\) \{[\s\S]*Production promotions are not connected yet/);
+  assert.match(dashboard, /createVenuePromotion/);
 });
 
 test('database-backed venues do not receive demo QR tokens, demo plan claims, or Austin matrix labels', () => {
