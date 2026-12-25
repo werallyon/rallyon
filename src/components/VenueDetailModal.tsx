@@ -826,7 +826,7 @@ export const VenueDetailModal: React.FC<VenueDetailModalProps> = ({
 
           <a
             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-              [venue.name, venue.address, venue.city, venue.state].filter(Boolean).join(' ')
+              `${[venue.name, venue.address, venue.city, venue.state].filter(Boolean).join(' ')}`
             )}`}
             target="_blank"
             rel="noreferrer"

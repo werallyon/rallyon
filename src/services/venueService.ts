@@ -1,6 +1,7 @@
 import { Venue, VenueGame, VenueGameProgramming, Promotion } from '../types';
 import { supabase } from '../lib/supabaseClient';
 import { isDemoMode } from '../config/dataMode';
+import { SEEDED_MARKETS, SEEDED_CITIES } from '../data/marketsData';
 
 function mapVenue(row: any): Venue {
   const rawBaseline = row.baseline && typeof row.baseline === 'object' ? row.baseline : {};
@@ -21,11 +22,13 @@ function mapVenue(row: any): Venue {
     fields.every((field) => Object.prototype.hasOwnProperty.call(rawTruth[section] ?? {}, field))
   );
   const rawSeatingRatio = rawTruth.environment?.seatingRatio ?? {};
+  const clientMarketId = SEEDED_MARKETS.find((market) => market.slug === row.market?.slug)?.id;
+  const clientCityId = SEEDED_CITIES.find((city) => city.name === row.city_ref?.name)?.id;
 
   return {
     id: row.id,
-    market_id: row.market_id ?? undefined,
-    city_id: row.city_id ?? undefined,
+    ...(clientMarketId ? { market_id: clientMarketId } : row.market_id ? { market_id: row.market_id } : {}),
+    ...(clientCityId ? { city_id: clientCityId } : row.city_id ? { city_id: row.city_id } : {}),
     isDemoData: Boolean(row.is_demo_data),
     name: row.name,
     address: row.address,
@@ -102,7 +105,10 @@ function mapVenue(row: any): Venue {
 
 export async function getVenues(): Promise<Venue[]> {
   if (!supabase) return [];
-  let query = supabase.from('venues').select('*').order('name');
+  let query = supabase
+    .from('venues')
+    .select('*, market:markets!venues_market_id_fkey(slug), city_ref:cities!venues_city_id_fkey(name)')
+    .order('name');
   if (!isDemoMode) query = query.eq('is_demo_data', false);
   const { data, error } = await query;
   if (error) throw error;

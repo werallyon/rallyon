@@ -19,6 +19,21 @@ import { SEEDED_GAMES } from '../../data/seedData';
 import { isDemoMode } from '../../config/dataMode';
 import { TEAMS_DATABASE } from '../../data/teamsDatabase';
 
+function flattenESPNEvents(events: any[]): any[] {
+  return events.flatMap((event) => {
+    const groupedCompetitions = (event?.groupings ?? []).flatMap((group: any) => group?.competitions ?? []);
+    if (groupedCompetitions.length === 0) return [event];
+
+    return groupedCompetitions.map((competition: any) => ({
+      ...event,
+      id: competition?.id ?? event.id,
+      date: competition?.date ?? event.date,
+      status: competition?.status ?? event.status,
+      competitions: [competition],
+    }));
+  });
+}
+
 // ESPN Sport & League Endpoints Mapping
 export const ESPN_LEAGUE_MAP: Record<
   SportsLeague,
@@ -240,7 +255,8 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
   private normalizeESPNEvent(event: any, league: SportsLeague): SportsGame | null {
     try {
       const competition = event.competitions?.[0];
-      if (!competition) return null;
+      const eventDate = event?.date;
+      if (!competition || !event?.id || !eventDate || !Number.isFinite(Date.parse(eventDate))) return null;
 
       const competitors: any[] = competition.competitors || [];
       const homeComp = competitors.find((c: any) => c.homeAway === 'home') || competitors[0];
@@ -255,8 +271,12 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
       const homeRankPrefix = homeRank && homeRank <= 25 ? `#${homeRank} ` : '';
       const awayRankPrefix = awayRank && awayRank <= 25 ? `#${awayRank} ` : '';
 
-      const homeName = `${homeRankPrefix}${homeComp.team?.displayName || homeComp.team?.name || homeComp.athlete?.displayName || homeComp.athlete?.fullName || 'Home Team'}`;
-      const awayName = `${awayRankPrefix}${awayComp.team?.displayName || awayComp.team?.name || awayComp.athlete?.displayName || awayComp.athlete?.fullName || 'Away Team'}`;
+      const homeNameRaw = homeComp.team?.displayName || homeComp.team?.name || homeComp.athlete?.displayName || homeComp.athlete?.fullName;
+      const awayNameRaw = awayComp.team?.displayName || awayComp.team?.name || awayComp.athlete?.displayName || awayComp.athlete?.fullName;
+      if (typeof homeNameRaw !== 'string' || !homeNameRaw.trim() ||
+          typeof awayNameRaw !== 'string' || !awayNameRaw.trim()) return null;
+      const homeName = `${homeRankPrefix}${homeNameRaw.trim()}`;
+      const awayName = `${awayRankPrefix}${awayNameRaw.trim()}`;
 
       // Check for matching team in database to enrich colors/fallbacks
       const homeAbbrev = homeComp.team?.abbreviation || homeComp.athlete?.shortName || homeComp.athlete?.displayName?.slice(0, 3).toUpperCase() || '';
@@ -276,24 +296,22 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
 
       const homeTeam: SportsTeam = {
         name: homeName,
-        abbrev: homeAbbrev || matchedHome?.abbrev || 'HOM',
+        abbrev: homeAbbrev || matchedHome?.abbrev || '',
         logo:
           homeComp.team?.logo ||
           homeComp.athlete?.headshot?.href ||
-          matchedHome?.logo ||
-          `https://a.espncdn.com/i/teamlogos/${league.toLowerCase()}/500/${homeAbbrev.toLowerCase() || 'default'}.png`,
+          matchedHome?.logo || '',
         record: homeComp.records?.[0]?.summary || '',
         color: homeComp.team?.color ? `#${homeComp.team.color}` : (matchedHome?.color || '#2563eb')
       };
 
       const awayTeam: SportsTeam = {
         name: awayName,
-        abbrev: awayAbbrev || matchedAway?.abbrev || 'AWY',
+        abbrev: awayAbbrev || matchedAway?.abbrev || '',
         logo:
           awayComp.team?.logo ||
           awayComp.athlete?.headshot?.href ||
-          matchedAway?.logo ||
-          `https://a.espncdn.com/i/teamlogos/${league.toLowerCase()}/500/${awayAbbrev.toLowerCase() || 'default'}.png`,
+          matchedAway?.logo || '',
         record: awayComp.records?.[0]?.summary || '',
         color: awayComp.team?.color ? `#${awayComp.team.color}` : (matchedAway?.color || '#dc2626')
       };
@@ -383,7 +401,7 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
 
       const venueName = competition.venue?.fullName
         ? `${competition.venue.fullName}${competition.venue.address?.city ? ` (${competition.venue.address.city})` : ''}`
-        : 'Stadium Arena';
+        : undefined;
 
       const isLiveGame = status === 'LIVE' || status === 'HALFTIME';
       const isFinalGame = status === 'FINAL';
@@ -403,7 +421,7 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
         league,
         homeTeam,
         awayTeam,
-        startTime: event.date || new Date().toISOString(),
+        startTime: eventDate,
         status,
         venueName,
         broadcastNetwork: rawBroadcast || undefined,
@@ -459,7 +477,7 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
       }
 
       const json = await res.json();
-      const events: any[] = json.events || [];
+      const events: any[] = flattenESPNEvents(json.events || []);
 
       const parsedGames = events
         .map((event) => this.normalizeESPNEvent(event, league))
