@@ -205,6 +205,11 @@ export const GameIntelligenceModal: React.FC<GameIntelligenceModalProps> = ({
                     ? 'Cable network'
                     : 'Broadcast type unavailable'}
               </span>
+              {game.broadcast?.regionalAvailability && (
+                <span className="text-[10px] text-neutral-500 block">
+                  Market: {game.broadcast.regionalAvailability}
+                </span>
+              )}
             </div>
 
             <div className="p-3 rounded-2xl bg-neutral-950 border border-neutral-800 space-y-1">

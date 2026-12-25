@@ -342,44 +342,50 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
         status = 'DELAYED';
       }
 
-      // Broadcast Intelligence extraction. Missing provider data must remain unknown:
-      // do not substitute ESPN or infer streaming rights from a network name.
-      const rawBroadcast = competition.broadcasts?.[0]?.names?.[0];
-      const netUpper = (rawBroadcast || '').trim().toUpperCase();
+      // Broadcast data is optional in ESPN scoreboard responses. Never invent a
+      // default network or infer a streaming subscription from a linear TV brand.
+      const broadcastEntries: any[] = Array.isArray(competition.broadcasts)
+        ? competition.broadcasts
+        : [];
+      const broadcastNames = broadcastEntries
+        .flatMap((entry) => Array.isArray(entry?.names) ? entry.names : [])
+        .filter((name: unknown): name is string => typeof name === 'string' && name.trim().length > 0)
+        .map((name: string) => name.trim());
+      const rawBroadcast = [...new Set(broadcastNames)].join(', ');
+      const normalizedNames = broadcastNames.map((name) => name.toUpperCase());
+      const explicitMarket = broadcastEntries
+        .map((entry) => typeof entry?.market === 'string' ? entry.market.trim() : '')
+        .find(Boolean);
 
-      let broadcast: BroadcastIntelligence | undefined;
-      if (rawBroadcast && netUpper) {
-        let broadcastType: BroadcastIntelligence['broadcastType'] = 'CABLE';
-
-        if (/^(ABC|FOX|CBS|NBC)$/.test(netUpper)) {
-          broadcastType = 'NATIONAL_OTA';
-        } else if (
-          netUpper.includes('ESPN+') ||
-          netUpper.includes('PEACOCK') ||
-          netUpper.includes('PRIME VIDEO') ||
-          netUpper.includes('APPLE TV') ||
-          netUpper === 'MAX'
-        ) {
-          broadcastType = 'STREAMING_EXCLUSIVE';
-        } else if (
-          netUpper.includes('REGIONAL') ||
-          netUpper.includes('BALLY') ||
-          netUpper.includes('YES NETWORK') ||
-          netUpper.includes('NESN') ||
-          netUpper.includes('MARQUEE')
-        ) {
-          broadcastType = 'REGIONAL';
-        }
-
-        broadcast = {
-          network: rawBroadcast.trim(),
-          broadcastType,
-          ...(broadcastType === 'REGIONAL'
-            ? { regionalAvailability: 'Regional Sports Network (Check Local Listings)' }
-            : {}),
-          externalProvider: 'ESPN Public Feeds'
-        };
+      let broadcastType: BroadcastIntelligence['broadcastType'] = 'UNKNOWN';
+      if (normalizedNames.some((name) => ['ABC', 'CBS', 'FOX', 'NBC'].includes(name))) {
+        broadcastType = 'NATIONAL_OTA';
+      } else if (normalizedNames.some((name) =>
+        ['ESPN+', 'PEACOCK', 'PRIME VIDEO', 'APPLE TV+', 'MAX', 'PARAMOUNT+'].includes(name)
+      )) {
+        broadcastType = 'STREAMING_EXCLUSIVE';
+      } else if (normalizedNames.some((name) =>
+        ['BALLY SPORTS', 'FANDUEL SPORTS NETWORK', 'YES NETWORK', 'NESN', 'MARQUEE SPORTS NETWORK', 'ROOT SPORTS', 'MASN'].includes(name)
+      )) {
+        broadcastType = 'REGIONAL';
+      } else if (normalizedNames.some((name) =>
+        ['ESPN', 'ESPN2', 'ESPNU', 'ESPN NEWS', 'FS1', 'FS2', 'TNT', 'TBS', 'TRUTV', 'SEC NETWORK', 'ACC NETWORK', 'BIG TEN NETWORK', 'NBA TV', 'MLB NETWORK', 'NHL NETWORK', 'GOLF CHANNEL', 'CBS SPORTS NETWORK', 'NFL NETWORK'].includes(name)
+      )) {
+        broadcastType = 'CABLE';
       }
+
+      const broadcast: BroadcastIntelligence | undefined = rawBroadcast
+        ? {
+            network: rawBroadcast,
+            broadcastType,
+            regionalAvailability: explicitMarket || undefined,
+            streamingAvailability: normalizedNames.filter((name) =>
+              ['ESPN+', 'PEACOCK', 'PRIME VIDEO', 'APPLE TV+', 'MAX', 'PARAMOUNT+'].includes(name)
+            ),
+            externalProvider: 'ESPN Public Feeds',
+            lastVerified: new Date().toISOString()
+          }
+        : undefined;
 
       const situation = this.extractSituationText(event, league);
 
@@ -418,7 +424,7 @@ export class ESPNSportsDataProvider implements ISportsDataProvider {
         startTime: eventDate,
         status,
         venueName,
-        broadcastNetwork: rawBroadcast,
+        broadcastNetwork: rawBroadcast || undefined,
         broadcast,
         liveDetails: {
           currentScore: {
