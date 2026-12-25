@@ -22,6 +22,8 @@ function mapVenue(row: any): Venue {
     fields.every((field) => Object.prototype.hasOwnProperty.call(rawTruth[section] ?? {}, field))
   );
   const rawSeatingRatio = rawTruth.environment?.seatingRatio ?? {};
+
+      // Database market/city keys are UUIDs; the client catalog uses stable slugs.
   const clientMarketId = SEEDED_MARKETS.find((market) => market.slug === row.market?.slug)?.id;
   const clientCityId = SEEDED_CITIES.find((city) => city.name === row.city_ref?.name)?.id;
 
