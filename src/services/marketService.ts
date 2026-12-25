@@ -145,15 +145,17 @@ export class MarketService {
    * If outside all market boundaries, returns the closest market.
    */
   /**
-   * Resolves a GPS coordinate to the nearest market and nearest city
-   * within that market. Market boundary resolution remains authoritative.
+   * Resolves a user coordinate into the nearest market and city.
+   * The market boundary is authoritative when the coordinate is inside it;
+   * the nearest city within that market provides the city-level context.
    */
   public detectLocationFromCoordinates(
     latitude: number,
     longitude: number
   ): { market: Market; city?: City; distanceMiles: number; isWithinBoundary: boolean } {
     const marketResolution = this.detectMarketFromCoordinates(latitude, longitude);
-    const city = this.getCitiesForMarket(marketResolution.market.id)
+    const citiesForMarket = this.getCitiesForMarket(marketResolution.market.id);
+    const city = citiesForMarket
       .map((candidate) => ({
         candidate,
         distanceMiles: calculateDistanceMiles(
