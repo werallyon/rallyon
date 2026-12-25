@@ -38,10 +38,20 @@ export class MarketService {
   private loadFromStorage(): void {
     try {
       const storedMarkets = localStorage.getItem(STORAGE_MARKETS_KEY);
-      this.markets = storedMarkets ? JSON.parse(storedMarkets) : SEEDED_MARKETS;
+      const parsedMarkets: Market[] = storedMarkets ? JSON.parse(storedMarkets) : [];
+      const storedMarketIds = new Set(parsedMarkets.map((market) => market.id));
+      // Preserve user-created entries while adding new seeded markets to existing installs.
+      this.markets = storedMarkets
+        ? [...parsedMarkets, ...SEEDED_MARKETS.filter((market) => !storedMarketIds.has(market.id))]
+        : [...SEEDED_MARKETS];
 
       const storedCities = localStorage.getItem(STORAGE_CITIES_KEY);
-      this.cities = storedCities ? JSON.parse(storedCities) : SEEDED_CITIES;
+      const parsedCities: City[] = storedCities ? JSON.parse(storedCities) : [];
+      const storedCityIds = new Set(parsedCities.map((city) => city.id));
+      // Existing localStorage must not hide newly added DFW city coverage.
+      this.cities = storedCities
+        ? [...parsedCities, ...SEEDED_CITIES.filter((city) => !storedCityIds.has(city.id))]
+        : [...SEEDED_CITIES];
 
       const storedActiveId = localStorage.getItem(STORAGE_ACTIVE_MARKET_ID_KEY);
       if (storedActiveId && this.markets.some((m) => m.id === storedActiveId)) {
