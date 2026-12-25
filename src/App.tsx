@@ -162,7 +162,7 @@ function RallyOnMain() {
             );
             if (favAny) return favAny;
           }
-          return data.find((g) => g.status === 'LIVE') || data[0] || null;
+          return data.find((g) => g.status === 'LIVE' || g.status === 'HALFTIME') || data[0] || null;
         }
         return data.find((g) => g.id === currentSelected.id) || currentSelected;
       });
@@ -319,6 +319,7 @@ function RallyOnMain() {
             currentIntent={currentIntent}
             onSelectIntent={setCurrentIntent}
             rankedVenues={rankedVenues}
+            venueGames={venueGames}
             savedVenueIds={savedVenueIds}
             onToggleSave={handleToggleSave}
             onSelectVenue={handleSelectVenue}
@@ -395,8 +396,7 @@ function RallyOnMain() {
       <Navigation
         currentTab={currentTab}
         onTabSelect={setCurrentTab}
-        liveBadgeCount={games.filter((g) => g.status === 'LIVE').length}
-        friendActivityCount={presences.length}
+        liveBadgeCount={games.filter((g) => g.status === 'LIVE' || g.status === 'HALFTIME').length}
       />
 
       {selectedVenue && selectedVenueMatch && (
