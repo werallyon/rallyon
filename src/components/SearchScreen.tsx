@@ -29,9 +29,9 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({
     'Cowboys',
     'Longhorns',
     'NFL Sunday Ticket',
-    'Game-day specials',
     'Sports Bars',
     'Outdoor TVs',
+    'Game-day specials',
     'Arsenal FC',
     'Laser Projector',
     'Game Audio'
