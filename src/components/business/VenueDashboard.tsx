@@ -124,11 +124,14 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
 
     const refreshData = () => {
       if (isDatabaseVenue) {
-        // The browser store contains demo-only promotions, sponsorships and analytics.
+        // The browser store contains demo-only sponsorships and analytics.
         // Never hydrate those values into a database-backed production venue.
+        // Promotions for database venues load from the database instead.
         setSponsorships([]);
         setAnalytics(null);
-        getVenuePromotions(venue.id, true).then((items) => { if (mounted) setPromotions(items); }).catch((error) => { console.warn('Unable to load venue promotions.', error); if (mounted) setPromotions([]); });
+        getVenuePromotions(venue.id, true)
+          .then((items) => { if (mounted) setPromotions(items); })
+          .catch((error) => { console.warn('Unable to load venue promotions.', error); if (mounted) setPromotions([]); });
         
         return;
       }
@@ -764,7 +767,7 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
                 <h3 className="text-base font-black text-white">Active Promotions</h3>
                 <p className="text-xs text-neutral-400">Publish food, drink and game-time offers fans can actually plan around.</p>
               </div>
-              {!isDatabaseVenue && (
+              {(
                 <button
                   onClick={() => setShowNewPromoModal(true)}
                   className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black flex items-center gap-1"
@@ -775,12 +778,7 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
               )}
             </div>
 
-            {isDatabaseVenue ? (
-              <div className="p-8 text-center bg-neutral-900 rounded-3xl border border-neutral-800">
-                <p className="text-sm font-bold text-white">Production promotions are not connected yet</p>
-                <p className="text-xs text-neutral-400 mt-2">Offers cannot be published or redeemed from this production workspace yet.</p>
-              </div>
-            ) : promotions.length > 0 ? (
+            {promotions.length > 0 ? (
               <div className="space-y-3">
                 {promotions.map((p) => (
                   <div key={p.id} className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-between">
@@ -825,7 +823,7 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
             )}
 
             {/* Create Promo Modal */}
-            {!isDatabaseVenue && showNewPromoModal && (
+            {showNewPromoModal && (
               <div className="p-5 bg-neutral-950 border border-neutral-800 rounded-2xl space-y-3">
                 <h4 className="text-xs font-bold text-white">Create Game-Time Special</h4>
                 <input

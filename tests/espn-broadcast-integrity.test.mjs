@@ -32,8 +32,8 @@ test('game intelligence UI does not invent a network, TV type, or odds', () => {
   assert.doesNotMatch(modal, /'ESPN Broadcast'/);
   assert.doesNotMatch(modal, /'Cable & Sports Bars'/);
   assert.doesNotMatch(modal, /'Even Line'/);
-  assert.match(modal, /'No listing supplied by ESPN'/);
-  assert.match(modal, /'Broadcast availability unconfirmed'/);
-  assert.match(modal, /'Odds not available'/);
-  assert.match(modal, /'No odds data supplied'/);
+  assert.match(modal, /'Not confirmed'/);
+  assert.match(modal, /'Broadcast type unavailable'/);
+  assert.match(modal, /'Odds unavailable'/);
+  assert.match(modal, /'No verified total available'/);
 });
