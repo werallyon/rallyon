@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   MapPin,
   Crosshair,
@@ -44,6 +44,14 @@ interface MapScreenProps {
 
 type MarkerCategory = 'ALL' | 'ACTIVE' | 'FRIENDS' | 'TRENDING' | 'GAME_ON';
 
+const hasValidMapCoordinates = (venue: Venue): boolean =>
+  Number.isFinite(venue.latitude) &&
+  Number.isFinite(venue.longitude) &&
+  venue.latitude >= -90 &&
+  venue.latitude <= 90 &&
+  venue.longitude >= -180 &&
+  venue.longitude <= 180;
+
 export const MapScreen: React.FC<MapScreenProps> = ({
   venues,
   liveStates,
@@ -59,31 +67,68 @@ export const MapScreen: React.FC<MapScreenProps> = ({
   onToggleSave,
   onSelectVenue
 }) => {
-  const [selectedMarkerVenue, setSelectedMarkerVenue] = useState<Venue | null>(venues[0] || null);
+  const [selectedMarkerVenue, setSelectedMarkerVenue] = useState<Venue | null>(() => venues.find(hasValidMapCoordinates) || null);
   const [markerCategory, setMarkerCategory] = useState<MarkerCategory>('ALL');
   const [zoomLevel, setZoomLevel] = useState(1);
 
-  // Austin geographic bounds for SVG coordinate mapping:
-  // North: 30.43 (Anderson Ln / North Austin / Lake Travis)
-  // South: 30.16 (South Manchaca / Armadillo Den)
-  // West: -97.89 (Oasis Lake Travis)
-  // East: -97.70 (East Austin / Manor Rd)
-  const bounds = {
-    minLat: 30.16,
-    maxLat: 30.43,
-    minLon: -97.89,
-    maxLon: -97.70
-  };
+  // Keep the selected venue valid when a market loads or its venue list changes.
+  useEffect(() => {
+    setSelectedMarkerVenue((current) => {
+      if (current) {
+        const refreshed = venues.find((venue) => venue.id === current.id && hasValidMapCoordinates(venue));
+        if (refreshed) return refreshed;
+      }
+      return venues.find(hasValidMapCoordinates) || null;
+    });
+  }, [venues]);
 
-  const projectCoords = (lat: number, lon: number) => {
-    const xPercent = ((lon - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * 100;
-    // Latitude is inverted in SVG (higher lat = lower Y)
-    const yPercent = (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * 100;
+  // Only geographically valid WGS84 coordinates can be positioned on this canvas.
+  // Finite but out-of-range values (for example, swapped or corrupted lat/lon)
+  // must not distort market bounds or be rendered as real venue locations.
+  const locatedVenues = useMemo(() => venues.filter(hasValidMapCoordinates), [venues]);
+
+  // Project the venues actually supplied by the active market, regardless of city.
+  const bounds = useMemo(() => {
+    const located = locatedVenues;
+    if (located.length === 0) {
+      return { minLat: -0.01, maxLat: 0.01, minLon: -0.01, maxLon: 0.01 };
+    }
+
+    const latitudes = located.map((venue) => venue.latitude);
+    const longitudes = located.map((venue) => venue.longitude);
+    const rawMinLat = Math.min(...latitudes);
+    const rawMaxLat = Math.max(...latitudes);
+    const rawMinLon = Math.min(...longitudes);
+    const rawMaxLon = Math.max(...longitudes);
+    const latPadding = Math.max(0.01, (rawMaxLat - rawMinLat) * 0.15);
+    const lonPadding = Math.max(0.01, (rawMaxLon - rawMinLon) * 0.15);
+
     return {
-      x: Math.max(5, Math.min(95, xPercent)),
-      y: Math.max(5, Math.min(95, yPercent))
+      minLat: rawMinLat - latPadding,
+      maxLat: rawMaxLat + latPadding,
+      minLon: rawMinLon - lonPadding,
+      maxLon: rawMaxLon + lonPadding
     };
-  };
+  }, [locatedVenues]);
+
+  const marketLabel = useMemo(() => {
+    const cities = [...new Set(venues.map((venue) =>
+      [venue.city, venue.state].filter(Boolean).join(', ')
+    ).filter(Boolean))];
+    if (cities.length === 1) return cities[0];
+    return cities.length > 1 ? 'Nearby markets' : 'Your market';
+  }, [venues]);
+
+  const centralVenue = useMemo(() => {
+    if (locatedVenues.length === 0) return null;
+    const centerLat = (bounds.minLat + bounds.maxLat) / 2;
+    const centerLon = (bounds.minLon + bounds.maxLon) / 2;
+    return locatedVenues.reduce((closest, venue) => {
+      const currentDistance = Math.hypot(venue.latitude - centerLat, venue.longitude - centerLon);
+      const closestDistance = Math.hypot(closest.latitude - centerLat, closest.longitude - centerLon);
+      return currentDistance < closestDistance ? venue : closest;
+    }, locatedVenues[0]);
+  }, [locatedVenues, bounds]);
 
   // Determine marker state
   const getMarkerStatus = (venue: Venue) => {
@@ -135,7 +180,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
   // Filter venues on map
   const visibleVenues = useMemo(() => {
-    return venues.filter((venue) => {
+    return locatedVenues.filter((venue) => {
       const markerStatus = getMarkerStatus(venue);
       if (markerCategory === 'ALL') return true;
       if (markerCategory === 'FRIENDS') return markerStatus.type === 'FRIENDS';
@@ -144,7 +189,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
       if (markerCategory === 'ACTIVE') return markerStatus.type === 'ACTIVE';
       return true;
     });
-  }, [venues, markerCategory, liveStates, presences, venueGames]);
+  }, [locatedVenues, markerCategory, liveStates, presences, venueGames]);
 
   const selectedVenueMatch = selectedMarkerVenue
     ? matchResults.find((m) => m.venueId === selectedMarkerVenue.id)
@@ -152,6 +197,9 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
   const selectedVenueLive = selectedMarkerVenue ? liveStates[selectedMarkerVenue.id] : null;
   const isSaved = selectedMarkerVenue ? savedVenueIds.includes(selectedMarkerVenue.id) : false;
+  const googleMapsEmbedUrl = selectedMarkerVenue
+    ? `https://www.google.com/maps?q=${selectedMarkerVenue.latitude},${selectedMarkerVenue.longitude}&z=14&output=embed`
+    : null;
 
   return (
     <div className="relative flex flex-col h-[calc(100vh-140px)] pb-12 animate-fadeIn overflow-hidden rounded-2xl border border-neutral-800">
@@ -188,126 +236,70 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         </div>
       </div>
 
-      {/* INTERACTIVE AUSTIN VENUE CANVAS / SVG MAP */}
-      <div className="relative w-full h-full bg-[#0a0f18] overflow-hidden select-none">
-        {/* SVG Base Map with Austin Geography */}
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-        >
-          {/* Subtle Grid Lines */}
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#161f30" strokeWidth="0.8" />
-            </pattern>
-            <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1e3a5f" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#0f2744" stopOpacity="0.9" />
-            </linearGradient>
-          </defs>
-
-          <rect width="1000" height="1000" fill="url(#grid)" />
-
-          {/* Lady Bird Lake / Colorado River Curve across Austin */}
-          <path
-            d="M 50 150 Q 250 180 400 380 T 550 560 Q 620 590 750 610 T 950 630"
-            fill="none"
-            stroke="url(#riverGrad)"
-            strokeWidth="38"
-            strokeLinecap="round"
+      {/* Google Maps centered on the currently selected, coordinate-verified venue. */}
+      <div className="relative w-full h-full min-h-[420px] bg-[#0a0f18] overflow-hidden">
+        {googleMapsEmbedUrl ? (
+          <iframe
+            key={googleMapsEmbedUrl}
+            title={`Google Map showing ${selectedMarkerVenue?.name || marketLabel}`}
+            src={googleMapsEmbedUrl}
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-sm text-neutral-400">
+            No venues with valid map coordinates are available in {marketLabel}.
+          </div>
+        )}
 
-          {/* Major Austin Arteries / Highway lines (MoPac, I-35, US-183, Ben White) */}
-          {/* I-35 North-South */}
-          <path d="M 680 50 L 670 450 L 680 950" stroke="#1f2c42" strokeWidth="10" fill="none" />
-          {/* MoPac (Loop 1) */}
-          <path d="M 420 50 L 400 500 L 430 950" stroke="#1f2c42" strokeWidth="9" fill="none" />
-          {/* US-183 (Research Blvd) */}
-          <path d="M 200 180 L 800 220" stroke="#1f2c42" strokeWidth="7" fill="none" />
-          {/* Ben White / US-290 */}
-          <path d="M 200 780 L 850 740" stroke="#1f2c42" strokeWidth="8" fill="none" />
-
-          {/* Austin Region Area Labels */}
-          <text x="540" y="200" fill="#2d4365" fontSize="22" fontWeight="800" letterSpacing="4">
-            NORTH AUSTIN
-          </text>
-          <text x="560" y="440" fill="#2d4365" fontSize="22" fontWeight="800" letterSpacing="4">
-            UT CAMPUS
-          </text>
-          <text x="510" y="540" fill="#3b5982" fontSize="26" fontWeight="900" letterSpacing="5">
-            DOWNTOWN
-          </text>
-          <text x="780" y="500" fill="#2d4365" fontSize="20" fontWeight="800" letterSpacing="4">
-            EAST AUSTIN
-          </text>
-          <text x="440" y="720" fill="#2d4365" fontSize="22" fontWeight="800" letterSpacing="4">
-            SOUTH LAMAR
-          </text>
-          <text x="120" y="280" fill="#1e3450" fontSize="18" fontWeight="800" letterSpacing="3">
-            LAKE TRAVIS
-          </text>
-
-          {/* User Location Pulse (Simulated Downtown / South Austin) */}
-          <circle cx="520" cy="560" r="16" fill="#3b82f6" fillOpacity="0.2" className="animate-ping" />
-          <circle cx="520" cy="560" r="8" fill="#3b82f6" stroke="#ffffff" strokeWidth="2.5" />
-        </svg>
-
-        {/* Dynamic Venue Markers Overlay */}
-        {visibleVenues.map((venue) => {
-          const coords = projectCoords(venue.latitude, venue.longitude);
-          const status = getMarkerStatus(venue);
-          const isSelected = selectedMarkerVenue?.id === venue.id;
-          const match = matchResults.find((m) => m.venueId === venue.id);
-
-          return (
-            <div
-              key={venue.id}
-              onClick={() => setSelectedMarkerVenue(venue)}
-              style={{
-                left: `${coords.x}%`,
-                top: `${coords.y}%`,
-                transform: 'translate(-50%, -50%)'
-              }}
-              className="absolute z-10 cursor-pointer group transition-all"
-            >
-              {/* Marker Pin */}
-              <div
-                className={`relative flex items-center justify-center rounded-2xl px-2 py-1 shadow-2xl transition-transform duration-200 ${
-                  status.color
-                } ${isSelected ? 'scale-125 ring-4 ring-white z-30 shadow-white/30' : 'hover:scale-110'}`}
-              >
-                <span className="text-[10px] font-black">{match?.score || 85}%</span>
-                {status.type === 'FRIENDS' && (
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-blue-300 ring-1 ring-black" />
-                )}
-              </div>
-
-              {/* Pin Pointer triangle */}
-              <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] border-t-current mx-auto opacity-90 -mt-0.5" />
-
-              {/* Venue Name Mini Tag (Visible if selected or hovered) */}
-              <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 px-1.5 py-0.5 rounded bg-black/90 border border-neutral-700 text-[9px] font-bold text-white whitespace-nowrap shadow-lg transition-opacity ${
-                  isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+        {/* Venue selector stays separate from Google's map layer; selecting a venue recenters the map. */}
+        <div className="absolute top-16 left-2 right-2 z-10 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {visibleVenues.map((venue) => {
+            const status = getMarkerStatus(venue);
+            const match = matchResults.find((item) => item.venueId === venue.id);
+            const isSelected = selectedMarkerVenue?.id === venue.id;
+            return (
+              <button
+                key={venue.id}
+                type="button"
+                onClick={() => setSelectedMarkerVenue(venue)}
+                aria-pressed={isSelected}
+                title={`${venue.name} · ${status.label}`}
+                className={`shrink-0 rounded-xl border px-3 py-2 text-left shadow-lg backdrop-blur-md transition-colors ${
+                  isSelected
+                    ? 'border-amber-400 bg-neutral-950/95 text-white'
+                    : 'border-neutral-700 bg-neutral-950/85 text-neutral-300'
                 }`}
               >
-                {venue.name}
-              </div>
+                <span className="block max-w-[180px] truncate text-[11px] font-bold">{venue.name}</span>
+                <span className="block text-[9px] text-neutral-400">
+                  {match ? `Rally ${match.score}%` : status.label}
+                </span>
+              </button>
+            );
+          })}
+          {visibleVenues.length === 0 && (
+            <div className="rounded-xl border border-neutral-700 bg-neutral-950/90 px-3 py-2 text-xs text-neutral-300">
+              No venues match this filter
             </div>
-          );
-        })}
+          )}
+        </div>
+
+        <div className="absolute bottom-3 left-3 z-10 rounded-lg border border-neutral-700 bg-neutral-950/90 px-2.5 py-1.5 text-[10px] font-semibold text-neutral-200 shadow-lg">
+          {marketLabel} · Google Maps
+        </div>
       </div>
 
-      {/* Floating GPS Center Button */}
+      {/* Select the venue closest to the center of this market's coordinate bounds. */}
       <button
         onClick={() => {
-          // Center on downtown
-          const dtVenue = venues.find((v) => v.neighborhood.includes('Downtown'));
-          if (dtVenue) setSelectedMarkerVenue(dtVenue);
+          if (centralVenue) setSelectedMarkerVenue(centralVenue);
         }}
-        className="absolute bottom-40 right-4 z-20 p-2.5 rounded-full bg-neutral-900/90 border border-neutral-700 text-white shadow-xl hover:bg-neutral-800 transition-colors"
-        title="Center on My Location"
+        disabled={!centralVenue}
+        className="absolute bottom-40 right-4 z-20 p-2.5 rounded-full bg-neutral-900/90 border border-neutral-700 text-white shadow-xl hover:bg-neutral-800 transition-colors disabled:opacity-40"
+        title="Select a central venue"
       >
         <Crosshair className="w-5 h-5 text-amber-400" />
       </button>
@@ -379,7 +371,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                `${selectedMarkerVenue.name} ${selectedMarkerVenue.address} Austin TX`
+                `${[selectedMarkerVenue.name, selectedMarkerVenue.address, selectedMarkerVenue.city, selectedMarkerVenue.state].filter(Boolean).join(' ')}`
               )}`}
               target="_blank"
               rel="noreferrer"
