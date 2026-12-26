@@ -4,3 +4,7 @@
 # for this function only; requests without the custom token still receive 401.
 [functions.sync-games]
 verify_jwt = false
+
+# Authenticated AI concierge and venue marketing drafts.
+[functions.rallyon-ai]
+verify_jwt = true
