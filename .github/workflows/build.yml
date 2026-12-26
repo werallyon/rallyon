@@ -38,12 +38,12 @@ jobs:
       - name: Production build
         run: npm run build
 
-  dfw-market-validation:
-    name: DFW migrations on isolated local Supabase
+  p0b-migration-validation:
+    name: P0-B schema constraints and ACLs on isolated local Supabase
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      SUPABASE_PROJECT_ID: rallyon-dfw-${{ github.run_id }}
+      SUPABASE_PROJECT_ID: rallyon-p0b-${{ github.run_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -54,6 +54,51 @@ jobs:
         with:
           version: ^3
 
+      - name: Configure unique isolated Supabase project and ports
+        env:
+          SUPABASE_PROJECT_ID: rallyon-p0b-${{ github.run_id }}
+        run: |
+          BASE_PORT=$((20000 + GITHUB_RUN_ID % 10000))
+          sed -i "s/^project_id = .*/project_id = \"${SUPABASE_PROJECT_ID}\"/" validation/p0b/supabase/config.toml
+          sed -i "s/^port = 54351$/port = $((BASE_PORT + 1))/" validation/p0b/supabase/config.toml
+          sed -i "s/^port = 54352$/port = $((BASE_PORT + 2))/" validation/p0b/supabase/config.toml
+          sed -i "s/^shadow_port = 54350$/shadow_port = $BASE_PORT/" validation/p0b/supabase/config.toml
+          sed -i "s/^port = 54353$/port = $((BASE_PORT + 3))/" validation/p0b/supabase/config.toml
+          sed -i "s/^port = 54354$/port = $((BASE_PORT + 4))/" validation/p0b/supabase/config.toml
+
+      - name: Stage exact P0-B migration
+        run: |
+          cp supabase/migrations/20261113120000_p0b_canonical_sports_leagues_teams.sql validation/p0b/supabase/migrations/20261113000100_p0b_canonical_sports_leagues_teams.sql
+
+      - name: Start isolated local Supabase stack
+        run: supabase --workdir validation/p0b start
+
+      - name: Reset local database and apply exact P0-B migration
+        run: supabase --workdir validation/p0b db reset
+
+      - name: Verify league-scoped constraints, legacy nullability, RLS and effective ACLs
+        run: bash validation/p0b/run-local-sql.sh validation/p0b/verify.sql
+
+      - name: Verify migration fails closed on unknown or incompatible pre-existing schema
+        run: bash validation/p0b/verify-preflight.sh
+
+      - name: Stop isolated local Supabase stack
+        if: always() && steps.setup-supabase-cli.outcome == 'success'
+        run: supabase --workdir validation/p0b stop
+  dfw-market-validation:
+    name: DFW migrations on isolated local Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SUPABASE_PROJECT_ID: rallyon-dfw-${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Supabase CLI
+        id: setup-supabase-cli
+        uses: supabase/setup-cli@v3
+        with:
+          version: ^3
       - name: Configure isolated project and unique ports
         run: |
           BASE_PORT=$((20000 + GITHUB_RUN_ID % 10000))
@@ -63,7 +108,6 @@ jobs:
           sed -i "s/^shadow_port = 54370$/shadow_port = $BASE_PORT/" validation/dfw/supabase/config.toml
           sed -i "s/^port = 54373$/port = $((BASE_PORT + 3))/" validation/dfw/supabase/config.toml
           sed -i "s/^port = 54374$/port = $((BASE_PORT + 4))/" validation/dfw/supabase/config.toml
-
       - name: Stage exact DFW production migrations
         run: |
           cp supabase/migrations/20261117100000_seed_dfw_market_and_cities.sql validation/dfw/supabase/migrations/
@@ -73,16 +117,12 @@ jobs:
           cp supabase/migrations/20261118120000_create_venue_claim_requests.sql validation/dfw/supabase/migrations/
           cp supabase/migrations/20261118130000_secure_venue_claim_review.sql validation/dfw/supabase/migrations/
           cp supabase/migrations/20261118140000_venue_promotion_provenance.sql validation/dfw/supabase/migrations/
-
       - name: Start isolated local Supabase stack
         run: supabase --workdir validation/dfw start
-
       - name: Reset database and apply exact DFW migrations
         run: supabase --workdir validation/dfw db reset
-
       - name: Verify market, cities, venues, coordinates, and trust boundaries
         run: bash validation/dfw/run-local-sql.sh validation/dfw/verify.sql
-
       - name: Stop isolated local Supabase stack
         if: always() && steps.setup-supabase-cli.outcome == 'success'
         run: supabase --workdir validation/dfw stop
