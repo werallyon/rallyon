@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Header } from './components/Header';
 import { Navigation, NavTab } from './components/Navigation';
+import { RallyOnConcierge } from './components/RallyOnConcierge';
 import { HomeScreen } from './components/HomeScreen';
 import { LiveScreen } from './components/LiveScreen';
 import { MapScreen } from './components/MapScreen';
@@ -464,6 +465,16 @@ function RallyOnMain() {
         currentTab={currentTab}
         onTabSelect={setCurrentTab}
         liveBadgeCount={games.filter((g) => g.status === 'LIVE' || g.status === 'HALFTIME').length}
+      />
+
+      <RallyOnConcierge
+        marketId={activeMarket.id}
+        marketName={activeMarket.name}
+        marketLatitude={activeMarket.latitude}
+        marketLongitude={activeMarket.longitude}
+        marketRadius={activeMarket.radius}
+        city={currentCity}
+        favoriteTeams={currentUser?.favoriteTeams?.map((team) => team.name) || []}
       />
 
       {selectedVenue && selectedVenueMatch && (

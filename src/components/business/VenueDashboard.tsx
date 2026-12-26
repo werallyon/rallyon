@@ -47,6 +47,7 @@ import { getStoredGames as getDatabaseGames } from '../../services/gameService';
 import { sportsService } from '../../services/sportsProvider';
 import { googlePlacesService } from '../../services/googlePlacesService';
 import { useAuth } from '../../context/AuthContext';
+import { VenueAIMarketingAssistant } from './VenueAIMarketingAssistant';
 
 interface VenueDashboardProps {
   venue: Venue;
@@ -62,7 +63,8 @@ type DashboardTab =
   | 'SPONSORSHIPS'
   | 'CHECKINS'
   | 'ANALYTICS'
-  | 'SETTINGS';
+  | 'SETTINGS'
+  | 'AI_STUDIO';
 
 export const VenueDashboard: React.FC<VenueDashboardProps> = ({
   venue,
@@ -361,7 +363,8 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
           { id: 'SPONSORSHIPS', label: 'Sponsorships', icon: Flame },
           { id: 'CHECKINS', label: 'QR & Check-Ins', icon: QrCode },
           { id: 'ANALYTICS', label: 'Analytics ROI', icon: BarChart3 },
-          { id: 'SETTINGS', label: 'Settings', icon: Settings }
+          { id: 'SETTINGS', label: 'Settings', icon: Settings },
+          { id: 'AI_STUDIO', label: 'AI Studio', icon: Sparkles }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -383,6 +386,8 @@ export const VenueDashboard: React.FC<VenueDashboardProps> = ({
       </div>
 
       <div className="p-4 space-y-6 flex-1">
+        {activeTab === 'AI_STUDIO' && <VenueAIMarketingAssistant venue={venue} />}
+
         {/* TAB 1: OVERVIEW & BUSINESS VALUE STORY (Section 8 & 19) */}
         {activeTab === 'OVERVIEW' && (
           <div className="space-y-6">
