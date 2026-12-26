@@ -30,8 +30,8 @@ The bootstrap parses `onboardingCompleted` defensively: only literal true become
 ## Migration preflight and ordering
 
 The forward-only PR #22 migrations are:
-1. `20261114150000_p0c_relational_favorite_teams.sql`
-2. `20261114151000_p0_auth_rls_review_remediation.sql`
+1. `20261225121000_p0c_relational_favorite_teams.sql`
+2. `20261225122000_p0_auth_rls_review_remediation.sql`
 
 The first migration validates the existing profile schema, RLS policies, trigger/function contract, effective table/column grants, and legacy favorite JSON before creating/backfilling the relational table. It fails closed on unknown pre-existing favorite relations or malformed legacy data. The second installs the transactional RPC.
 

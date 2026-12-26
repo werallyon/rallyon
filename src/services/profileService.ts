@@ -71,6 +71,7 @@ export function mergeAuthUserWithProfile(authUser: any, profile: ProfileRow): Us
     avatar: avatarUrl,
     authProvider: resolveAuthProvider(authUser),
     emailVerified: Boolean(authUser.email_confirmed_at),
+    isPlatformAdmin: authUser.app_metadata?.role === 'admin',
     onboardingCompleted: Boolean(p.onboarding_completed),
     onboardingStep: p.onboarding_step ?? 'welcome',
     createdAt: p.created_at ?? authUser.created_at ?? now,

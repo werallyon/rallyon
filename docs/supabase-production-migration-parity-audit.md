@@ -42,9 +42,9 @@ A later read-only production inspection recorded **15 hosted migration-ledger en
 
 **The previously proposed P0-B/P0-C/RPC timestamps are no longer forward-only against the later hosted ledger maximum.** The currently open branches contain:
 
-1. PR #17 P0-B canonical sports schema: `20261113120000_p0b_canonical_sports_leagues_teams.sql`
-2. PR #22 P0-C relational favorites: `20261114150000_p0c_relational_favorite_teams.sql`
-3. PR #22 transactional profile/favorites RPC: `20261114151000_p0_auth_rls_review_remediation.sql`
+1. PR #17 P0-B canonical sports schema: `20261225120000_p0b_canonical_sports_leagues_teams.sql`
+2. PR #22 P0-C relational favorites: `20261225121000_p0c_relational_favorite_teams.sql`
+3. PR #22 transactional profile/favorites RPC: `20261225122000_p0_auth_rls_review_remediation.sql`
 
 All three versions sort before the latest observed hosted version `20261116230833`. They remain unapplied in the inspected hosted ledger. Their uniqueness relative to one another is **not** sufficient to make them forward-only. Before production rollout, assign coordinated, unique versions later than the verified hosted maximum, preserving P0-C before its dependent RPC migration. Do not guess timestamps, rewrite hosted history, or mark migrations applied.
 
