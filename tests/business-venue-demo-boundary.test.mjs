@@ -5,15 +5,14 @@ import test from 'node:test';
 const service = readFileSync(new URL('../src/services/businessVenueService.ts', import.meta.url), 'utf8');
 
 function methodBody(method) {
-  const escaped = method.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = service.match(new RegExp('^  (?:async )?' + escaped + '\\([^]*?^  \\}', 'm'));
+  const match = service.match(new RegExp('^  (?:async )?' + method + '\\([^]*?^  \\}', 'm'));
   assert.ok(match, method + ' method declaration exists');
   return match[0];
 }
 
 test('legacy business service never reads or writes browser storage outside explicit demo mode', () => {
-  assert.match(service, /private loadFromStorage\\(\\) \\{[\\s\\S]*if \\(!isDemoMode\\) return;[\\s\\S]*localStorage\\.getItem/);
-  assert.match(service, /private persist\\(\\) \\{[\\s\\S]*if \\(!isDemoMode\\) return;[\\s\\S]*localStorage\\.setItem/);
+  assert.match(service, /private loadFromStorage\(\) \{[\s\S]*if \(!isDemoMode\) return;[\s\S]*localStorage\.getItem/);
+  assert.match(service, /private persist\(\) \{[\s\S]*if \(!isDemoMode\) return;[\s\S]*localStorage\.setItem/);
 });
 
 test('production-mode local getters do not expose simulated claims, roles, programming, offers, or sponsorships', () => {
@@ -47,19 +46,19 @@ test('production-mode local mutations fail closed instead of returning simulated
     'createSponsorship',
     'recordAnalyticsEvent'
   ]) {
-    assert.match(methodBody(method), /this\\.assertDemoMode\\(/, method + ' rejects non-demo use');
+    assert.match(methodBody(method), /this\.assertDemoMode\(/, method + ' rejects non-demo use');
   }
   assert.match(service, /available only in explicit demo mode/);
 });
 
 test('production-mode analytics return zeros, never fabricated baseline metrics', () => {
   const body = methodBody('getVenueAnalytics');
-  assert.match(body, /if \\(!isDemoMode\\) \\{[\\s\\S]*profileViews: 0[\\s\\S]*impressions: 0/);
-  assert.doesNotMatch(body.slice(0, body.indexOf('const events')), /\\+ (1284|942|750|2140|148|96|112|38|86|42|35|18)/);
+  assert.match(body, /if \(!isDemoMode\) \{[\s\S]*profileViews: 0[\s\S]*impressions: 0/);
+  assert.doesNotMatch(body.slice(0, body.indexOf('const events')), /\+ (1284|942|750|2140|148|96|112|38|86|42|35|18)/);
 });
 
 test('demo fixture behavior remains opt-in through the shared data-mode flag', () => {
-  assert.match(service, /import \\{ isDemoMode \\} from '\\.\\.\\/config\\/dataMode'/);
-  assert.match(service, /isDemoMode \\? this\\.getInitialClaims\\(\\) : \\[\\]/);
-  assert.match(service, /isDemoMode \\? this\\.getInitialProgramming\\(\\) : \\[\\]/);
+  assert.match(service, /import \{ isDemoMode \} from '\.\.\/config\/dataMode'/);
+  assert.match(service, /isDemoMode \? this\.getInitialClaims\(\) : \[\]/);
+  assert.match(service, /isDemoMode \? this\.getInitialProgramming\(\) : \[\]/);
 });
