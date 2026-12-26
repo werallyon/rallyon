@@ -22,9 +22,11 @@ test('production-mode local getters do not expose simulated claims, roles, progr
     ['getSponsorships', '[]'],
     ['getSponsorshipForGame', 'null']
   ]) {
-    const start = service.indexOf(method + '(');
-    assert.notEqual(start, -1, method + ' exists');
-    const body = service.slice(start, service.indexOf('\n  }', start));
+    const start = service.indexOf('\n  ' + method + '(');
+    const asyncStart = service.indexOf('\n  async ' + method + '(');
+    const declaration = start >= 0 ? start : asyncStart;
+    assert.notEqual(declaration, -1, method + ' exists');
+    const body = service.slice(declaration, service.indexOf('\n  }', declaration));
     assert.ok(body.includes('if (!isDemoMode) return ' + fallback), method + ' is hidden outside demo mode');
   }
 });
@@ -43,9 +45,11 @@ test('production-mode local mutations fail closed instead of returning simulated
     'createSponsorship',
     'recordAnalyticsEvent'
   ]) {
-    const start = service.indexOf(method + '(');
-    assert.notEqual(start, -1, method + ' exists');
-    const body = service.slice(start, service.indexOf('\n  }', start));
+    const start = service.indexOf('\n  ' + method + '(');
+    const asyncStart = service.indexOf('\n  async ' + method + '(');
+    const declaration = start >= 0 ? start : asyncStart;
+    assert.notEqual(declaration, -1, method + ' exists');
+    const body = service.slice(declaration, service.indexOf('\n  }', declaration));
     assert.match(body, /this\.assertDemoMode\(/, method + ' rejects non-demo use');
   }
   assert.match(service, /available only in explicit demo mode/);
