@@ -130,16 +130,6 @@ export const MapScreen: React.FC<MapScreenProps> = ({
     }, locatedVenues[0]);
   }, [locatedVenues, bounds]);
 
-  const projectCoords = (lat: number, lon: number) => {
-    const xPercent = ((lon - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * 100;
-    // Latitude is inverted in SVG (higher lat = lower Y).
-    const yPercent = (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * 100;
-    return {
-      x: Math.max(5, Math.min(95, xPercent)),
-      y: Math.max(5, Math.min(95, yPercent))
-    };
-  };
-
   // Determine marker state
   const getMarkerStatus = (venue: Venue) => {
     const live = liveStates[venue.id];
@@ -207,6 +197,9 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
   const selectedVenueLive = selectedMarkerVenue ? liveStates[selectedMarkerVenue.id] : null;
   const isSaved = selectedMarkerVenue ? savedVenueIds.includes(selectedMarkerVenue.id) : false;
+  const googleMapsEmbedUrl = selectedMarkerVenue
+    ? `https://www.google.com/maps?q=${selectedMarkerVenue.latitude},${selectedMarkerVenue.longitude}&z=14&output=embed`
+    : null;
 
   return (
     <div className="relative flex flex-col h-[calc(100vh-140px)] pb-12 animate-fadeIn overflow-hidden rounded-2xl border border-neutral-800">
@@ -243,78 +236,60 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         </div>
       </div>
 
-      {/* Market-aware venue location canvas. Pins use the active venues' coordinates. */}
-      <div className="relative w-full h-full bg-[#0a0f18] overflow-hidden select-none">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`Venue locations in ${marketLabel}`}
-        >
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#161f30" strokeWidth="0.8" />
-            </pattern>
-            <radialGradient id="marketGlow">
-              <stop offset="0%" stopColor="#1d3557" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#0a0f18" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <rect width="1000" height="1000" fill="url(#grid)" />
-          <ellipse cx="500" cy="500" rx="440" ry="440" fill="url(#marketGlow)" />
-          <text x="500" y="145" textAnchor="middle" fill="#3b5982" fontSize="24" fontWeight="900" letterSpacing="4">
-            {marketLabel.toUpperCase()}
-          </text>
-          <text x="500" y="180" textAnchor="middle" fill="#52627a" fontSize="14" fontWeight="600" letterSpacing="2">
-            VENUE LOCATIONS · RELATIVE POSITIONS
-          </text>
-        </svg>
+      {/* Google Maps centered on the currently selected, coordinate-verified venue. */}
+      <div className="relative w-full h-full min-h-[420px] bg-[#0a0f18] overflow-hidden">
+        {googleMapsEmbedUrl ? (
+          <iframe
+            key={googleMapsEmbedUrl}
+            title={`Google Map showing ${selectedMarkerVenue?.name || marketLabel}`}
+            src={googleMapsEmbedUrl}
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-sm text-neutral-400">
+            No venues with valid map coordinates are available in {marketLabel}.
+          </div>
+        )}
 
-        {/* Dynamic Venue Markers Overlay */}
-        {visibleVenues.map((venue) => {
-          const coords = projectCoords(venue.latitude, venue.longitude);
-          const status = getMarkerStatus(venue);
-          const isSelected = selectedMarkerVenue?.id === venue.id;
-          const match = matchResults.find((m) => m.venueId === venue.id);
-
-          return (
-            <div
-              key={venue.id}
-              onClick={() => setSelectedMarkerVenue(venue)}
-              style={{
-                left: `${coords.x}%`,
-                top: `${coords.y}%`,
-                transform: 'translate(-50%, -50%)'
-              }}
-              className="absolute z-10 cursor-pointer group transition-all"
-            >
-              {/* Marker Pin */}
-              <div
-                className={`relative flex items-center justify-center rounded-2xl px-2 py-1 shadow-2xl transition-transform duration-200 ${
-                  status.color
-                } ${isSelected ? 'scale-125 ring-4 ring-white z-30 shadow-white/30' : 'hover:scale-110'}`}
-              >
-                <span className="text-[10px] font-black">{match?.score || 85}%</span>
-                {status.type === 'FRIENDS' && (
-                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-blue-300 ring-1 ring-black" />
-                )}
-              </div>
-
-              {/* Pin Pointer triangle */}
-              <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] border-t-current mx-auto opacity-90 -mt-0.5" />
-
-              {/* Venue Name Mini Tag (Visible if selected or hovered) */}
-              <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 px-1.5 py-0.5 rounded bg-black/90 border border-neutral-700 text-[9px] font-bold text-white whitespace-nowrap shadow-lg transition-opacity ${
-                  isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+        {/* Venue selector stays separate from Google's map layer; selecting a venue recenters the map. */}
+        <div className="absolute top-16 left-2 right-2 z-10 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {visibleVenues.map((venue) => {
+            const status = getMarkerStatus(venue);
+            const match = matchResults.find((item) => item.venueId === venue.id);
+            const isSelected = selectedMarkerVenue?.id === venue.id;
+            return (
+              <button
+                key={venue.id}
+                type="button"
+                onClick={() => setSelectedMarkerVenue(venue)}
+                aria-pressed={isSelected}
+                title={`${venue.name} · ${status.label}`}
+                className={`shrink-0 rounded-xl border px-3 py-2 text-left shadow-lg backdrop-blur-md transition-colors ${
+                  isSelected
+                    ? 'border-amber-400 bg-neutral-950/95 text-white'
+                    : 'border-neutral-700 bg-neutral-950/85 text-neutral-300'
                 }`}
               >
-                {venue.name}
-              </div>
+                <span className="block max-w-[180px] truncate text-[11px] font-bold">{venue.name}</span>
+                <span className="block text-[9px] text-neutral-400">
+                  {match ? `Rally ${match.score}%` : status.label}
+                </span>
+              </button>
+            );
+          })}
+          {visibleVenues.length === 0 && (
+            <div className="rounded-xl border border-neutral-700 bg-neutral-950/90 px-3 py-2 text-xs text-neutral-300">
+              No venues match this filter
             </div>
-          );
-        })}
+          )}
+        </div>
+
+        <div className="absolute bottom-3 left-3 z-10 rounded-lg border border-neutral-700 bg-neutral-950/90 px-2.5 py-1.5 text-[10px] font-semibold text-neutral-200 shadow-lg">
+          {marketLabel} · Google Maps
+        </div>
       </div>
 
       {/* Select the venue closest to the center of this market's coordinate bounds. */}
