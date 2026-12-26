@@ -26,6 +26,12 @@ const STORAGE_ANALYTICS_KEY = `rallyon_analytics_events_v1_${isDemoMode ? 'demo'
 const STORAGE_BUSINESS_ACCOUNTS_KEY = `rallyon_business_accounts_v1_${isDemoMode ? 'demo' : 'production'}`;
 
 export class BusinessVenueService {
+  private assertDemoMode(operation: string): void {
+    if (!isDemoMode) {
+      throw new Error(`${operation} is available only in explicit demo mode; use the authenticated production service instead.`);
+    }
+  }
+
   private claims: VenueClaim[] = [];
   private programming: VenueGameProgramming[] = [];
   private promotions: Promotion[] = [];
@@ -42,6 +48,9 @@ export class BusinessVenueService {
   }
 
   private loadFromStorage() {
+    // The legacy local store is a demo fixture only. Never read either legacy
+    // namespace in production, including keys previously named "_production".
+    if (!isDemoMode) return;
     try {
       const storedClaims = localStorage.getItem(STORAGE_CLAIMS_KEY);
       this.claims = storedClaims ? JSON.parse(storedClaims) : (isDemoMode ? this.getInitialClaims() : []);
@@ -74,6 +83,8 @@ export class BusinessVenueService {
   }
 
   private persist() {
+    // Do not let this local-only service become a production write path.
+    if (!isDemoMode) return;
     try {
       localStorage.setItem(STORAGE_CLAIMS_KEY, JSON.stringify(this.claims));
       localStorage.setItem(STORAGE_PROGRAMMING_KEY, JSON.stringify(this.programming));
@@ -112,6 +123,7 @@ export class BusinessVenueService {
     verification_method: 'PHONE_CALL' | 'BUSINESS_EMAIL' | 'UTILITY_BILL' | 'MANUAL_AUDIT';
     notes?: string;
   }): Promise<VenueClaim> {
+    this.assertDemoMode('Venue claim simulation');
     const newClaim: VenueClaim = {
       id: `claim_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
       venue_id: params.venue_id,
@@ -133,14 +145,17 @@ export class BusinessVenueService {
   }
 
   getClaimsForUser(userId: string): VenueClaim[] {
+    if (!isDemoMode) return [];
     return this.claims.filter((c) => c.applicant_user_id === userId);
   }
 
   getClaimForVenue(venueId: string): VenueClaim | null {
+    if (!isDemoMode) return null;
     return this.claims.find((c) => c.venue_id === venueId) || null;
   }
 
   getAllClaims(): VenueClaim[] {
+    if (!isDemoMode) return [];
     return [...this.claims];
   }
 
@@ -150,6 +165,7 @@ export class BusinessVenueService {
     notes: string,
     reviewedBy: string
   ): VenueClaim {
+    this.assertDemoMode('Venue claim review simulation');
     const claim = this.claims.find((c) => c.id === claimId);
     if (!claim) throw new Error('Claim not found');
 
@@ -187,10 +203,12 @@ export class BusinessVenueService {
   // ==========================================
 
   getBusinessAccountForUser(userId: string): BusinessAccount | null {
+    if (!isDemoMode) return null;
     return this.businessAccounts.find((a) => a.owner_user_id === userId) || null;
   }
 
   getUserRoleForVenue(userId: string, venueId: string): BusinessRole | null {
+    if (!isDemoMode) return null;
     // Check if user is platform admin
     if (userId === 'usr_alex_taylor' || userId === 'usr_01') {
       return 'PLATFORM_ADMIN';
@@ -212,10 +230,12 @@ export class BusinessVenueService {
   // ==========================================
 
   getProgrammingForVenue(venueId: string): VenueGameProgramming[] {
+    if (!isDemoMode) return [];
     return this.programming.filter((p) => p.venue_id === venueId);
   }
 
   saveProgramming(prog: Partial<VenueGameProgramming> & { venue_id: string; game_id: string }): VenueGameProgramming {
+    this.assertDemoMode('Local venue programming');
     const existingIndex = this.programming.findIndex(
       (p) => p.venue_id === prog.venue_id && p.game_id === prog.game_id
     );
@@ -250,6 +270,7 @@ export class BusinessVenueService {
   }
 
   deleteProgramming(id: string) {
+    this.assertDemoMode('Local venue programming');
     this.programming = this.programming.filter((p) => p.id !== id);
     this.persist();
   }
@@ -259,14 +280,17 @@ export class BusinessVenueService {
   // ==========================================
 
   getPromotionsForVenue(venueId: string): Promotion[] {
+    if (!isDemoMode) return [];
     return this.promotions.filter((p) => p.venue_id === venueId && p.status === 'ACTIVE');
   }
 
   getAllPromotions(): Promotion[] {
+    if (!isDemoMode) return [];
     return [...this.promotions];
   }
 
   createPromotion(promo: Omit<Promotion, 'id' | 'claims_count'>): Promotion {
+    this.assertDemoMode('Local venue promotions');
     const newPromo: Promotion = {
       ...promo,
       id: `promo_${Date.now()}`,
@@ -278,6 +302,7 @@ export class BusinessVenueService {
   }
 
   updatePromotion(id: string, updates: Partial<Promotion>): Promotion {
+    this.assertDemoMode('Local venue promotions');
     const promo = this.promotions.find((p) => p.id === id);
     if (!promo) throw new Error('Promotion not found');
     Object.assign(promo, updates);
@@ -286,6 +311,7 @@ export class BusinessVenueService {
   }
 
   deletePromotion(id: string) {
+    this.assertDemoMode('Local venue promotions');
     this.promotions = this.promotions.filter((p) => p.id !== id);
     this.persist();
   }
@@ -295,6 +321,7 @@ export class BusinessVenueService {
   // ==========================================
 
   getOrCreateVenueQRCode(venueId: string, campaignId?: string): QRCode {
+    this.assertDemoMode('Local QR-code generation');
     const key = `${venueId}_${campaignId || 'DEFAULT'}`;
     const existing = this.qrCodes.get(key);
     if (existing && new Date(existing.expires_at) > new Date()) {
@@ -325,6 +352,7 @@ export class BusinessVenueService {
     venueId: string;
     promotionId?: string;
   }): { success: boolean; error?: string; redemption?: Redemption; promotion?: Promotion } {
+    this.assertDemoMode('Local offer redemption');
     // Check if token matches active QR for this venue
     const promos = this.getPromotionsForVenue(params.venueId);
     const activePromo = params.promotionId
@@ -383,14 +411,17 @@ export class BusinessVenueService {
   // ==========================================
 
   getSponsorships(): Sponsorship[] {
+    if (!isDemoMode) return [];
     return this.sponsorships.filter((s) => s.status === 'ACTIVE');
   }
 
   getSponsorshipForGame(gameId: string): Sponsorship | null {
+    if (!isDemoMode) return null;
     return this.sponsorships.find((s) => s.game_id === gameId && s.status === 'ACTIVE') || null;
   }
 
   createSponsorship(spons: Omit<Sponsorship, 'id' | 'impressions' | 'clicks' | 'check_ins' | 'redemptions'>): Sponsorship {
+    this.assertDemoMode('Local sponsorship management');
     const newSpons: Sponsorship = {
       ...spons,
       id: `spons_${Date.now()}`,
@@ -409,6 +440,7 @@ export class BusinessVenueService {
   // ==========================================
 
   recordAnalyticsEvent(event: Omit<VenueAnalyticsEvent, 'id' | 'timestamp'>) {
+    this.assertDemoMode('Local analytics collection');
     const newEvent: VenueAnalyticsEvent = {
       ...event,
       id: `evt_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
@@ -424,6 +456,17 @@ export class BusinessVenueService {
   }
 
   getVenueAnalytics(venueId: string): VenueAnalyticsSummary {
+    if (!isDemoMode) {
+      return {
+        venue_id: venueId,
+        discovery: { profileViews: 0, mapViews: 0, gameViews: 0, searchAppearances: 0 },
+        engagement: { saves: 0, directions: 0, websiteClicks: 0, calls: 0, gameSelections: 0 },
+        sports: { gamesPromoted: 0, gamesConfirmed: 0, gameViews: 0, watchPartyViews: 0 },
+        social: { checkIns: 0, uniqueVisitors: 0, repeatVisitors: 0, friendsAtVenueEvents: 0 },
+        promotions: { offerViews: 0, offerUnlocks: 0, qrScans: 0, redemptions: 0, redemptionRate: 0 },
+        sponsorship: { impressions: 0, clicks: 0, rallyHereClicks: 0, checkIns: 0, conversions: 0 }
+      };
+    }
     const events = this.analyticsEvents.filter((e) => e.venue_id === venueId);
 
     const profileViews = events.filter((e) => e.event_type === 'PROFILE_VIEW').length + 1284;
