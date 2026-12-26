@@ -61,7 +61,7 @@ A canonical entity can be supplied by ESPN today and another provider tomorrow. 
 
 ## Touched files
 
-- `supabase/migrations/20261113120000_p0b_canonical_sports_leagues_teams.sql`
+- `supabase/migrations/20261225120000_p0b_canonical_sports_leagues_teams.sql`
 - `docs/architecture/p0b-canonical-sports-leagues-teams.md`
 
 ## Validation required before merge

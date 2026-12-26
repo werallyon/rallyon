@@ -124,7 +124,7 @@ jobs:
 
       - name: Stage exact P0-B migration
         run: |
-          cp supabase/migrations/20261113120000_p0b_canonical_sports_leagues_teams.sql validation/p0b/supabase/migrations/20261113000100_p0b_canonical_sports_leagues_teams.sql
+          cp supabase/migrations/20261225120000_p0b_canonical_sports_leagues_teams.sql validation/p0b/supabase/migrations/20261113000100_p0b_canonical_sports_leagues_teams.sql
 
       - name: Start isolated local Supabase stack
         run: supabase --workdir validation/p0b start
@@ -168,8 +168,8 @@ jobs:
       - name: Stage exact root migration files
         run: |
           mkdir -p validation/supabase/migrations
-          cp supabase/migrations/20261114150000_p0c_relational_favorite_teams.sql validation/supabase/migrations/20261112000300_p0c_relational_favorite_teams.sql
-          cp supabase/migrations/20261114151000_p0_auth_rls_review_remediation.sql validation/supabase/migrations/20261112000400_p0_transactional_profile_favorites.sql
+          cp supabase/migrations/20261225121000_p0c_relational_favorite_teams.sql validation/supabase/migrations/20261112000300_p0c_relational_favorite_teams.sql
+          cp supabase/migrations/20261225122000_p0_auth_rls_review_remediation.sql validation/supabase/migrations/20261112000400_p0_transactional_profile_favorites.sql
 
       - name: Start isolated local Supabase stack
         run: supabase --workdir validation start

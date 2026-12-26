@@ -45,8 +45,8 @@ A successful frontend build or source-contract test is not evidence of real RLS/
 
 The current PR #22 root migrations are:
 
-- `20261114150000_p0c_relational_favorite_teams.sql`
-- `20261114151000_p0_auth_rls_review_remediation.sql`
+- `20261225121000_p0c_relational_favorite_teams.sql`
+- `20261225122000_p0_auth_rls_review_remediation.sql`
 
 The combined PR #17/#22 workflow checks the actual root migration version list, checks cross-PR version uniqueness, and byte-compares the staged P0-B migration with PR #17. The isolated replay copies the exact executable contents of the two PR #22 root migrations after synthetic fixture migrations; only the staging version prefixes differ.
 

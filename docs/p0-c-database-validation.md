@@ -8,16 +8,16 @@
 
 PR #22 contains these root migrations:
 
-- `20261114150000_p0c_relational_favorite_teams.sql`
-- `20261114151000_p0_auth_rls_review_remediation.sql`
+- `20261225121000_p0c_relational_favorite_teams.sql`
+- `20261225122000_p0_auth_rls_review_remediation.sql`
 
 The earlier proposed versions `20261112120000` and `20261112140000` were not recorded in the inspected production ledger and were replaced. Do not revive the old filenames, delete migration-history rows, mark migrations reverted, or manually replay historical SQL.
 
-The PR #22 workflow validates uniqueness across the actual root migration filenames, checks PR #17's `20261113120000` version against that list, and byte-compares the staged combined P0-B migration with PR #17's exact SQL.
+The PR #22 workflow validates uniqueness across the actual root migration filenames, checks PR #17's `20261225120000` version against that list, and byte-compares the staged combined P0-B migration with PR #17's exact SQL.
 
 ## Production migration history — read-only observation
 
-The most recent inspected production ledger contained 15 entries and ended at `20261116230833`. The PR #22 versions `20261114150000` and `20261114151000` were absent from that ledger at the time of inspection.
+The most recent inspected production ledger contained 15 entries and ended at `20261116230833`. The PR #22 versions `20261225121000` and `20261225122000` were absent from that ledger at the time of inspection.
 
 This is a dated observation, not a guarantee about another environment or a later state. Before any deployment decision, an authorized operator must independently query each target environment:
 
