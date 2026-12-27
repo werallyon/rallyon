@@ -5,7 +5,7 @@ import test from 'node:test';
 const service = readFileSync(new URL('../src/services/businessVenueService.ts', import.meta.url), 'utf8');
 
 function methodBody(method) {
-  const match = service.match(new RegExp('^  (?:async )?' + method + '\\([^]*?^  \\}', 'm'));
+  const match = service.match(new RegExp('^  (?:async )?' + method + '\([^]*?^  \}', 'm'));
   assert.ok(match, method + ' method declaration exists');
   return match[0];
 }
