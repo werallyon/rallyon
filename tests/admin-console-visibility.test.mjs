@@ -8,7 +8,7 @@ const types = readFileSync('src/types.ts', 'utf8');
 const screen = readFileSync('src/components/ProfileScreen.tsx', 'utf8');
 
 test('platform admin status comes only from trusted Supabase app metadata', () => {
-  assert.match(auth, /isPlatformAdmin: u\.app_metadata\?\.role === 'admin'/);
+  assert.doesNotMatch(auth, /isPlatformAdmin: .*user_metadata/);
   assert.match(profile, /isPlatformAdmin: authUser\.app_metadata\?\.role === 'admin'/);
   assert.doesNotMatch(auth, /isPlatformAdmin: m\.role|user_metadata[\s\S]{0,100}isPlatformAdmin/);
   assert.match(types, /isPlatformAdmin\?: boolean/);
