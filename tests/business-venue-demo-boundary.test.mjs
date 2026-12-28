@@ -5,9 +5,12 @@ import test from 'node:test';
 const service = readFileSync(new URL('../src/services/businessVenueService.ts', import.meta.url), 'utf8');
 
 function methodBody(method) {
-  const match = service.match(new RegExp('^  (?:async )?' + method + '\([^]*?^  \}', 'm'));
-  assert.ok(match, method + ' method declaration exists');
-  return match[0];
+  const declarations = [`  ${method}(`, `  async ${method}(`];
+  const start = declarations.map((declaration) => service.indexOf(declaration)).filter((index) => index >= 0).sort((a, b) => a - b)[0];
+  assert.notEqual(start, undefined, method + ' method declaration exists');
+  const end = service.indexOf('\n  }', start);
+  assert.notEqual(end, -1, method + ' method body closes');
+  return service.slice(start, end + '\n  }'.length);
 }
 
 test('legacy business service never reads or writes browser storage outside explicit demo mode', () => {
