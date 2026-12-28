@@ -183,7 +183,7 @@ create index league_provider_ids_entity_idx
   on public.league_provider_ids (league_id);
 create index team_provider_ids_entity_idx
   on public.team_provider_ids (team_id);
-create index games_league_start_time_idx
+create index games_league_id_start_time_idx
   on public.games (league_id, start_time)
   where league_id is not null;
 create index games_home_team_start_time_idx
