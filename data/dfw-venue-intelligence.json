@@ -1,0 +1,2519 @@
+{
+  "market": "dallas-fort-worth",
+  "verified_at": "2026-12-28",
+  "method": "Places connector search/details for identity, coordinates, operating status; official venue pages for specials and team claims. Numeric place_id is Places connector ID, not Google Place ID.",
+  "limitations": [
+    "Researched inventory, not exhaustive DFW universe",
+    "Specials are recurring/public offers checked 2026-12-28, reverify before display",
+    "Team affiliations verified only where teams_verified has evidence; teams_likely_assumed must not be displayed as fact"
+  ],
+  "venues": [
+    {
+      "name": "Last Point Sports Grill",
+      "address": "4578 Belt Line Rd",
+      "city": "Addison",
+      "state": "TX",
+      "postal": "75001",
+      "latitude": 32.9533592,
+      "longitude": -96.83271888,
+      "phone": "(972) 514-4455",
+      "website": "https://www.thelastpoint.net/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Addison classic sports bar, 21 TVs per Visit Addison",
+      "place_id": 1620157895437125,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://www.thelastpoint.net/",
+        "https://visitaddison.com/blog/post/game-day-your-way-in-addison/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Back 9 Sports Bar & Grill",
+      "address": "4060 Belt Line Rd",
+      "city": "Addison",
+      "state": "TX",
+      "postal": "75001",
+      "latitude": 32.95398637,
+      "longitude": -96.84418625,
+      "phone": "(469) 374-5919",
+      "website": "https://theback9addison.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Addison sports bar, 25 flat-screen TVs and 60-foot bar per Visit Addison; venue description cites 17 big screens and 25-ft HD projection",
+      "place_id": 1006924269982529,
+      "teams_verified": [
+        {
+          "team": "Denver Broncos",
+          "evidence": "Listed as Denver Broncos watch spot in Addison in Nov 2026 guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://theback9addison.com/",
+        "https://visitaddison.com/blog/post/game-day-your-way-in-addison/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Hub Sports Bar and Grill",
+      "address": "4145 Belt Line Rd",
+      "city": "Addison",
+      "state": "TX",
+      "postal": "75001",
+      "latitude": 32.95472678,
+      "longitude": -96.84059614,
+      "phone": "(972) 385-3558",
+      "website": "https://www.thehubsportsbar.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Addison sports bar, official site says over 47 TVs and 1 giant projector",
+      "place_id": 368502838805048,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://www.thehubsportsbar.com/",
+        "https://visitaddison.com/blog/post/game-day-your-way-in-addison/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Bethany Tavern",
+      "address": "604 W Bethany Dr",
+      "city": "Allen",
+      "state": "TX",
+      "postal": "75013-3717",
+      "latitude": 33.09134898,
+      "longitude": -96.67884328,
+      "phone": "(972) 727-1100",
+      "website": "https://www.facebook.com/BethanyTavern/",
+      "category": "Bar & Grill",
+      "sports_suitability": "Neighborhood bar/grill, 20+ flat screens + projector",
+      "place_id": "380047790946762",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Allen Eagles"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 380047790946762",
+        "https://www.facebook.com/BethanyTavern/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chicken N Pickle- Allen",
+      "address": "1221 Johnson Rd",
+      "city": "Allen",
+      "state": "TX",
+      "postal": "75013",
+      "latitude": 33.13314438,
+      "longitude": -96.70071159,
+      "phone": "(214) 910-9360",
+      "website": "https://www.chickennpickle.com/",
+      "category": "Restaurant",
+      "sports_suitability": "Pickleball + restaurant/bar, multiple TVs, family/group, soccer/football watch promotion",
+      "place_id": "1602742823760744",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "FC Dallas"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 1602742823760744",
+        "https://www.chickennpickle.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Lion & Crown Pub",
+      "address": "932 Garden Park Dr",
+      "city": "Allen",
+      "state": "TX",
+      "postal": "75013",
+      "latitude": 33.08857331,
+      "longitude": -96.68417583,
+      "phone": "(972) 649-4311",
+      "website": "http://www.lionandcrownpub.com/",
+      "category": "Pub",
+      "sports_suitability": "English pub Watters Creek, many HD TVs + 80in screen, Allen Eagles championship showing Dec 2026",
+      "place_id": "536538134822723",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Premier League",
+        "Allen Eagles"
+      ],
+      "specials": [
+        {
+          "title": "Daily drink specials",
+          "description": "Venue description lists Mon $3 wells/$2 Miller Lite/half-price burgers 11-4, Tue $3 pints, Wed $3 wine/wells, Thu $1.50 off Texas beers/Tito's, Sun $15 domestic buckets",
+          "terms": "Prices from venue self-description; verify current pricing as third-party Dec 2026 check differed",
+          "source_url": "http://www.lionandcrownpub.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "daily, day-specific"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 536538134822723",
+        "http://www.lionandcrownpub.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Bobby V's Sports Gallery Cafe",
+      "address": "4301 S Bowen Rd",
+      "city": "Arlington",
+      "state": "TX",
+      "postal": "76016",
+      "latitude": 32.67614574,
+      "longitude": -97.14897977,
+      "phone": null,
+      "website": "https://bobbyvsports.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 50-plus screens per official site, boxing-ring dining area",
+      "place_id": 438333098543876,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "UT Arlington Mavericks"
+      ],
+      "specials": [],
+      "sources": [
+        "https://bobbyvsports.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "BoomerJack's Grill",
+      "address": "522 Lincoln Square",
+      "city": "Arlington",
+      "state": "TX",
+      "postal": "76011",
+      "latitude": 32.75683007,
+      "longitude": -97.09781518,
+      "phone": null,
+      "website": "https://boomerjacks.com/locations/north-arlington/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 137 wall-to-wall TVs claimed, stadium shuttle for Rangers/Cowboys home games",
+      "place_id": 3502298993317876,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Official location page: shuttle runs during every Cowboys home game; chain page lists Cowboys among games shown",
+          "source_url": "https://boomerjacks.com/locations/north-arlington/",
+          "evidence_level": "official"
+        },
+        {
+          "team": "Texas Rangers",
+          "evidence": "Official location page: shuttle runs during every Rangers home game; chain page lists Rangers among games shown",
+          "source_url": "https://boomerjacks.com/locations/north-arlington/",
+          "evidence_level": "official"
+        }
+      ],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "UT Arlington Mavericks"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour all day, every day",
+          "description": "$2 Shiner Texas Special, $3 domestic drafts, $3 Fireball, $4 wells, $6 Tito's",
+          "terms": "Dine-in only, may vary by location",
+          "source_url": "https://boomerjacks.com/locations/north-arlington/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "daily"
+        },
+        {
+          "title": "Stadium shuttle",
+          "description": "Shuttle for every Rangers and Cowboys home game or major event at AT&T Stadium/Globe Life Field, 2 hours prior to and after event",
+          "terms": "First come first served; $50 spend per vehicle before tax/tip, wristband, designated Lincoln Square parking",
+          "source_url": "https://boomerjacks.com/locations/north-arlington/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Rangers/Cowboys home games and major events"
+        }
+      ],
+      "sources": [
+        "https://boomerjacks.com/locations/north-arlington/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "J. Gilligan's Bar & Grill",
+      "address": "400 E Abram St",
+      "city": "Arlington",
+      "state": "TX",
+      "postal": "76010",
+      "latitude": 32.73495803,
+      "longitude": -97.10300131,
+      "phone": null,
+      "website": "http://www.jgilligans.com/",
+      "category": "Bar & Grill",
+      "sports_suitability": "High - downtown Arlington sports bar, stadium shuttle, TVs",
+      "place_id": 452806756701189,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Official site lists Cowboy Football shuttle dates (Cowboys vs Jaguars, Cowboys vs Giants) and shuttle to AT&T Stadium",
+          "source_url": "http://www.jgilligans.com/index.html",
+          "evidence_level": "official"
+        }
+      ],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "UT Arlington Mavericks"
+      ],
+      "specials": [
+        {
+          "title": "Stadium shuttle with free parking",
+          "description": "Roundtrip shuttle to AT&T Stadium and Globe Life Park; Cowboys game pricing listed $21 card adult / $11 card children 3-12, $1 cash discount",
+          "terms": "Pricing may vary by event; shuttle stops one hour after event ends; Sunday alcohol sales from 10am with food purchase",
+          "source_url": "http://www.jgilligans.com/index.html",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Cowboys games and other events"
+        }
+      ],
+      "sources": [
+        "http://www.jgilligans.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Pluckers Wing Bar",
+      "address": "4000 Bagpiper Way",
+      "city": "Arlington",
+      "state": "TX",
+      "postal": "76018",
+      "latitude": 32.679650899825,
+      "longitude": -97.106019276664,
+      "phone": null,
+      "website": "https://www.pluckers.com/locations-pages/arlington",
+      "category": "Sports Bar",
+      "sports_suitability": "High - sports wing bar in south Arlington",
+      "place_id": 419470440153917,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "UT Arlington Mavericks"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "$1 off 24oz Mother Plucker mugs (Bud Light, Dos Equis, Michelob Ultra, Kona Big Wave), $1 off Pluckers Cocktails and frozen Regular-ritas",
+          "terms": "Monday-Friday 3-5pm at Arlington location",
+          "source_url": "https://www.pluckers.com/location/arlington",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Monday-Friday"
+        },
+        {
+          "title": "Monday specials",
+          "description": "$2.75 Bud Light and Michelob Ultra pints; $13 lunch specials 11am-2:30pm dine-in, add iced tea $2",
+          "terms": "Arlington location page",
+          "source_url": "https://www.pluckers.com/location/arlington",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Mondays"
+        }
+      ],
+      "sources": [
+        "https://www.pluckers.com/locations-pages/arlington"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Tommy's Oasis",
+      "address": "8115 S Cooper St",
+      "city": "Arlington",
+      "state": "TX",
+      "postal": "76001",
+      "latitude": 32.61287653,
+      "longitude": -97.14143536,
+      "phone": null,
+      "website": "https://tommysoasis.com/",
+      "category": "Dive Bar",
+      "sports_suitability": "Medium-high - neighborhood dive bar, sports TVs throughout, pool/darts/karaoke, limited food",
+      "place_id": 786062339096888,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "UT Arlington Mavericks"
+      ],
+      "specials": [
+        {
+          "title": "Sunday all-day happy hour",
+          "description": "All-day happy hour Sunday only; wine on special Fridays",
+          "terms": "Ask bartender about included drinks and hours; 21+, cash only, membership-based bar per official FAQ",
+          "source_url": "https://tommysoasis.com/faq/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Sundays"
+        }
+      ],
+      "sources": [
+        "https://tommysoasis.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Blackfriar Pub",
+      "address": "2621 McKinney Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75204",
+      "latitude": 32.79727226,
+      "longitude": -96.80170769,
+      "phone": "(214) 953-0599",
+      "website": "https://www.blackfriarpub.com/",
+      "category": "Irish Pub",
+      "sports_suitability": "high - Uptown Irish pub, wall of TVs per place listing, established fan-club watch parties",
+      "place_id": 430494499121949,
+      "teams_verified": [
+        {
+          "team": "Green Bay Packers",
+          "evidence": "Official Packers Everywhere bar per fan-bar listing last checked Dec 15, 2026; venue social confirmed Packers broadcasts in Sep 2026",
+          "source_url": "https://distantfan.com/watch/at/blackfriar-pub-uptown-dallas-tx/",
+          "evidence_level": "third_party_guide"
+        },
+        {
+          "team": "Alabama Crimson Tide",
+          "evidence": "Uptown pub hosts Alabama watch parties per venue guide checked Oct 2026 against pub website",
+          "source_url": "https://crawlwith.us/venues/dallas/blackfriarpub/",
+          "evidence_level": "third_party_guide"
+        },
+        {
+          "team": "New England Patriots",
+          "evidence": "Uptown pub hosts Patriots watch parties per venue guide checked Oct 2026 against pub website",
+          "source_url": "https://crawlwith.us/venues/dallas/blackfriarpub/",
+          "evidence_level": "third_party_guide"
+        },
+        {
+          "team": "Manchester United",
+          "evidence": "Uptown pub hosts Manchester United watch parties per venue guide checked Oct 2026 against pub website",
+          "source_url": "https://crawlwith.us/venues/dallas/blackfriarpub/",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour Deals",
+          "description": "$4 drafts, $5 wells, $6 wines",
+          "terms": "Official homepage lists prices without days/times; place listing self-description says Mon-Fri 3-7pm, confirm before relying",
+          "source_url": "https://www.blackfriarpub.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://www.blackfriarpub.com/",
+        "https://distantfan.com/watch/at/blackfriar-pub-uptown-dallas-tx/",
+        "https://crawlwith.us/venues/dallas/blackfriarpub/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Bryan Street Tavern",
+      "address": "4315 Bryan St",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75204",
+      "latitude": 32.79962168,
+      "longitude": -96.77921255,
+      "phone": "(214) 821-4447",
+      "website": "https://bryanstreettavern.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - large HD TVs throughout, giant projector, dedicated Colts area with five 75-inch TVs and 120-inch projector with sound per official site",
+      "place_id": 430073655848070,
+      "teams_verified": [
+        {
+          "team": "Indianapolis Colts",
+          "evidence": "Official site: Colts Crew joins for every game, dedicated area with five 75-inch HD TVs and 120-inch projector with full sound",
+          "source_url": "https://bryanstreettavern.com/",
+          "evidence_level": "official"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Monday half-price pizza and $6 Crown & Down",
+          "description": "Half-price pizza and $6 Crown & Down all day Mondays",
+          "terms": "Half-price pizza dine-in only, 11am-2am as listed",
+          "source_url": "https://bryanstreettavern.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://bryanstreettavern.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Christies",
+      "address": "2817 Greenville Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75206",
+      "latitude": 32.823291480705,
+      "longitude": -96.770405173302,
+      "phone": "(469) 972-6946",
+      "website": "https://www.christiessportsbar.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - official site: three bars, three stories, 60+ TVs, rooftop, Lower Greenville",
+      "place_id": 468765441391468,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Listed among Dallas Cowboys watch spots in Nov 2026 Dallas NFL bars guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://www.christiessportsbar.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Frankie's Downtown",
+      "address": "1303 Main St",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75202",
+      "latitude": 32.78041523,
+      "longitude": -96.80068075,
+      "phone": "(214) 741-1919",
+      "website": "https://www.frankiesbar.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - downtown sports bar, D Magazine tip cited as one of best places in Dallas to watch sports",
+      "place_id": 466455318329148,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Weekday Happy Hour",
+          "description": "Mon-Fri 11am-7pm, assortment of wine, beer and cocktail specials for $9 or less, plus chef-selected discounted sharables",
+          "terms": "Weekdays only as listed on official specials page",
+          "source_url": "https://www.frankiesbar.com/frankies-specials",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        },
+        {
+          "title": "Wine A Little Monday",
+          "description": "Half off bottles of wine on Mondays",
+          "terms": "Champagne and Prosecco excluded",
+          "source_url": "https://www.frankiesbar.com/frankies-specials",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        },
+        {
+          "title": "Whiskey Wednesday",
+          "description": "$5 whiskey favorites on Wednesdays",
+          "terms": "As listed on official specials page",
+          "source_url": "https://www.frankiesbar.com/frankies-specials",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://www.frankiesbar.com/",
+        "https://www.frankiesbar.com/frankies-specials"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Happiest Hour",
+      "address": "2616 Olive St",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75201",
+      "latitude": 32.79103797,
+      "longitude": -96.80675261,
+      "phone": "(972) 528-0067",
+      "website": "https://www.happiesthourdallas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - official site says 40+ TVs, watch parties, rooftop sports bar in Harwood/Uptown",
+      "place_id": 461592452210847,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Listed among Dallas Cowboys watch spots in Nov 2026 Dallas NFL bars guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happiest Hours",
+          "description": "Half-priced Happytizers and $7 select signature cocktails, beer and wine, Mon-Fri 4-6pm",
+          "terms": "As listed on official homepage; game-day exclusions not stated on page checked",
+          "source_url": "https://www.happiesthourdallas.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://www.happiesthourdallas.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Harwood Arms",
+      "address": "2823 McKinnon St",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75201",
+      "latitude": 32.794710869587,
+      "longitude": -96.808792977503,
+      "phone": "(214) 273-5151",
+      "website": "https://harwoodarmsdallas.com/",
+      "category": "Pub",
+      "sports_suitability": "medium - British pub in Harwood district; fan-club watch home, TV count not stated on official homepage",
+      "place_id": 1097270954529026,
+      "teams_verified": [
+        {
+          "team": "Cleveland Browns",
+          "evidence": "Listed as a Cleveland Browns watch home in Dallas in Nov 2026 guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "$7 bites and drink deals, Mon-Thu 4-7pm and Fri 11am-7pm",
+          "terms": "Drink deal specifics on linked menu, not homepage text checked",
+          "source_url": "https://harwoodarmsdallas.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://harwoodarmsdallas.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Hero by HG",
+      "address": "3090 Nowitzki Way",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75219",
+      "latitude": 32.78935433,
+      "longitude": -96.80957133,
+      "phone": "(817) 842-2419",
+      "website": "http://www.herobyhg.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - 24,000+ sq ft, six bars, 24-ft HD screen next to American Airlines Center in Victory Park",
+      "place_id": 1244631912939367,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Listed among Dallas Cowboys watch spots in Nov 2026 guide; official social posts in Dec 2026 promoted Cowboys watch raffles",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "Wed-Fri 3-6pm: half-off select apps, $5 16oz draft beer, $6 house wine, $8 cocktails",
+          "terms": "Not available during game days; official happy hour menu PDF, corroborated by a Dec 23, 2026 check of herobyhg.com",
+          "source_url": "https://www.herobyhg.com/_files/ugd/e1f50c_e519edbf7533459b8cdfcac402a98842.pdf",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "http://www.herobyhg.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+        "https://www.herobyhg.com/_files/ugd/e1f50c_e519edbf7533459b8cdfcac402a98842.pdf"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Mayer's Garden",
+      "address": "2422 N Henderson Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75206",
+      "latitude": 32.81570898,
+      "longitude": -96.77913791,
+      "phone": "(972) 373-4647",
+      "website": "http://www.mayersgardendallas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "medium - Henderson Ave beer garden sports bar with large TVs and expansive patio per place listing",
+      "place_id": 1933645390173630,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "All day Monday and Tue-Fri 3-7pm: half-priced select shareables, $10 off wine by the bottle, $8 Garden cocktails, $6 Rita, $6 wells, $5 draft beers, $4 Busch Lite",
+          "terms": "As listed on official homepage",
+          "source_url": "http://www.mayersgardendallas.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "http://www.mayersgardendallas.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Milo Butterfingers",
+      "address": "5645 SMU Boulevard",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75206",
+      "latitude": 32.84217001,
+      "longitude": -96.77068904,
+      "phone": "(214) 368-9212",
+      "website": "http://www.milobutterfingersdallas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - SMU-area dive sports bar, 19 interior TVs and patio screen per place listing, large patio",
+      "place_id": 3274203259515968,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "Mon-Fri 11am-7pm: $3.75 domestics, $7 premium wells, $8 scratch margarita",
+          "terms": "As listed on official daily specials page",
+          "source_url": "https://milobutterfingersdallas.com/dallas-happy-hour",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        },
+        {
+          "title": "Daily drink specials",
+          "description": "Mon happy hour 11am-2am; Tue $15 beer pitchers / $30 margarita pitchers; Wed half-priced bottles of wine; Sun $30 mimosa carafe and happy hour all day 11am-2am",
+          "terms": "As listed on official daily specials page",
+          "source_url": "https://milobutterfingersdallas.com/dallas-happy-hour",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "http://www.milobutterfingersdallas.com/",
+        "https://milobutterfingersdallas.com/dallas-happy-hour"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Press Box Grill",
+      "address": "1623 Main St #101",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75201",
+      "latitude": 32.78159175,
+      "longitude": -96.79750134,
+      "phone": "(214) 747-8226",
+      "website": "https://www.pressboxgrill.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - official site: 112-inch HD screen plus 16 TVs, 36 draft beers, downtown",
+      "place_id": 1498540188519275,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://www.pressboxgrill.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Sidecar Social Addison",
+      "address": "5100 Belt Line Rd",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75254",
+      "latitude": 32.95101365,
+      "longitude": -96.81891338,
+      "phone": "(214) 272-3950",
+      "website": "https://sidecarsocial.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Addison-area (Dallas 75254) social lounge sports bar, official site cites 18-foot TVs and all-season patio",
+      "place_id": 1120522545546853,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Gift card bonus",
+          "description": "$5 bonus card for every $25 in gift cards purchased",
+          "terms": "In store only, restrictions apply; holiday promotion on official homepage, no end date stated on page checked",
+          "source_url": "https://sidecarsocial.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "limited-time, end date not stated"
+        }
+      ],
+      "sources": [
+        "https://sidecarsocial.com/",
+        "https://visitaddison.com/blog/post/game-day-your-way-in-addison/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Stan's Blue Note",
+      "address": "2908 Greenville Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75206",
+      "latitude": 32.82423555,
+      "longitude": -96.76995301,
+      "phone": "(972) 803-3808",
+      "website": "https://www.stansbluenote.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - 30+ screens per guide, patios, Lower Greenville; official site cites Best Place to Watch a Game awards",
+      "place_id": 746456473100684,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "Mon-Fri 4-7pm",
+          "terms": "Official homepage lists happy hour times but not prices",
+          "source_url": "https://www.stansbluenote.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://www.stansbluenote.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Hideaway",
+      "address": "14902 Preston Rd Suite 924",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75254",
+      "latitude": 32.95303501,
+      "longitude": -96.80290685,
+      "phone": "(972) 661-5221",
+      "website": "http://myhideawaydallas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "medium - Preston Rd sports bar in far north Dallas; Bills fan home, official site is minimal with no TV/specials detail",
+      "place_id": 780196860101948,
+      "teams_verified": [
+        {
+          "team": "Buffalo Bills",
+          "evidence": "Listed as a Buffalo Bills watch home in Dallas in Nov 2026 guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "http://myhideawaydallas.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Nodding Donkey",
+      "address": "2900 Thomas Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75204",
+      "latitude": 32.79665563,
+      "longitude": -96.7969175,
+      "phone": "(214) 922-8898",
+      "website": "http://www.thenoddingdonkey.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Uptown/State Thomas sports bar, 22 big screens and spacious patio per Nov 2026 guide",
+      "place_id": 395031052619136,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "http://www.thenoddingdonkey.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Pour House",
+      "address": "1919 Skillman St",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75206",
+      "latitude": 32.81319649,
+      "longitude": -96.7620465,
+      "phone": "(214) 824-1170",
+      "website": "https://pourhouseskillman.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "medium - neighborhood Lakewood sports pub, about 11 TVs per reviews in place listing",
+      "place_id": 636421477606959,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://pourhouseskillman.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Twin Peaks",
+      "address": "5260 Belt Line Rd",
+      "city": "Dallas",
+      "state": "TX",
+      "postal": "75254",
+      "latitude": 32.953575207929,
+      "longitude": -96.81935548565,
+      "phone": "(972) 503-7325",
+      "website": "https://twinpeaksrestaurant.com/locations/addison-tx",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Addison-area (Dallas 75254) sports lodge, wall-to-wall TVs per official location page",
+      "place_id": 573109964290696,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Weekday Happy Hour",
+          "description": "Weekdays 2-7pm and 10-11pm: $3.29 10oz / $4.29 22oz Twin Peaks drafts, $1 off liquor/wine/drafts/cocktails, $2 mini beef tacos each, $4 chips and salsa, $6 select apps, $8 select apps",
+          "terms": "As listed on official Addison location page",
+          "source_url": "https://twinpeaksrestaurant.com/locations/addison-tx",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://twinpeaksrestaurant.com/locations/addison-tx"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "BoomerJack's Grill",
+      "address": "407 W University Dr",
+      "city": "Denton",
+      "state": "TX",
+      "postal": "76201",
+      "latitude": 33.23045322,
+      "longitude": -97.13630445,
+      "phone": "(940) 566-9464",
+      "website": "https://boomerjacks.com/location/denton/",
+      "category": "Sports Bar",
+      "sports_suitability": "Wall-to-wall TVs sports bar near UNT/University Dr",
+      "place_id": "329868685937259",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "North Texas Mean Green",
+        "Dallas Cowboys"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 329868685937259",
+        "https://boomerjacks.com/location/denton/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Fry Street Public House",
+      "address": "125 Ave A",
+      "city": "Denton",
+      "state": "TX",
+      "postal": "76201",
+      "latitude": 33.21379919,
+      "longitude": -97.14601187,
+      "phone": "(940) 323-9600",
+      "website": "http://www.instagram.com/PublicHouseDenton",
+      "category": "Sports Bar",
+      "sports_suitability": "Fry Street college bar steps from UNT, patio/dance floor; sports secondary",
+      "place_id": "585162386581386",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "North Texas Mean Green"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 585162386581386",
+        "http://www.instagram.com/PublicHouseDenton"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Game Changers Sports and Arcade Grill",
+      "address": "122 W Mulberry St",
+      "city": "Denton",
+      "state": "TX",
+      "postal": "76201-6010",
+      "latitude": 33.2135621,
+      "longitude": -97.13339486,
+      "phone": "(940) 591-6520",
+      "website": "http://www.facebook.com/gamechangers940",
+      "category": "Sports Bar",
+      "sports_suitability": "20+ TVs, arcade, family till 9pm then 21+",
+      "place_id": "772724090587323",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "North Texas Mean Green",
+        "Dallas Cowboys"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 772724090587323",
+        "http://www.facebook.com/gamechangers940"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Jack's Tavern",
+      "address": "508 S Elm St #101",
+      "city": "Denton",
+      "state": "TX",
+      "postal": "76201",
+      "latitude": 33.21017928,
+      "longitude": -97.13429895,
+      "phone": "(940) 808-0502",
+      "website": "https://jacksdenton.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Denton sports bar, 4 projectors + 20+ HDTVs, full audio, UFC, 21+",
+      "place_id": "749370376340965",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "North Texas Mean Green",
+        "Dallas Cowboys",
+        "UFC"
+      ],
+      "specials": [
+        {
+          "title": "Daily Happy Hour 3-7pm",
+          "description": "$3 well drinks & select beers, $3 off food, free cheese pizza slices 3-4pm, free chips & salsa, free pool till 7pm; Tuesdays all-night happy hour till 2am",
+          "terms": "21+; never cover per official site",
+          "source_url": "https://jacksdenton.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "daily 3-7pm; Tue all night"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 749370376340965",
+        "https://jacksdenton.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "BoomerJack's Grill",
+      "address": "131 E Stacy Rd",
+      "city": "Fairview",
+      "state": "TX",
+      "postal": "75069",
+      "latitude": 33.13088569,
+      "longitude": -96.65407707,
+      "phone": "(972) 678-0162",
+      "website": "https://boomerjacks.com/locations/fairview/",
+      "category": "Sports Bar",
+      "sports_suitability": "Wall-to-wall TVs incl patio, all-day happy hour chain specials",
+      "place_id": "5669893703072203",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "Texas Rangers"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour All Day Every Day - drink specials",
+          "description": "Daily specials e.g. Mon $3 Crown & Down, Tue $4 tall drafts/half-price bone-in wings, Wed $5 Jack's Ritas/half-price boneless, Sun $5 margs/mules/marys; all day $3 domestic drafts",
+          "terms": "Dine-in only, may vary by location; Denton/Mesquite/Casa Linda/Murphy separate per official page",
+          "source_url": "https://boomerjacks.com/specials/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "daily, day-specific"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 5669893703072203",
+        "https://boomerjacks.com/locations/fairview/",
+        "https://boomerjacks.com/specials/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Game Theory Restaurant + Bar",
+      "address": "804 S Main St",
+      "city": "Fort Worth",
+      "state": "TX",
+      "postal": "76104",
+      "latitude": 32.7362902,
+      "longitude": -97.32605533,
+      "phone": null,
+      "website": "http://www.gametheorytx.com/",
+      "category": "Gastropub",
+      "sports_suitability": "Medium - gastropub/bar with screens per listings; verify game audio",
+      "place_id": 1399520460545820,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "TCU Horned Frogs"
+      ],
+      "specials": [],
+      "sources": [
+        "http://www.gametheorytx.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Overtime Bar & Grill",
+      "address": "5201 N Beach St #111",
+      "city": "Fort Worth",
+      "state": "TX",
+      "postal": "76137",
+      "latitude": 32.83734298,
+      "longitude": -97.2910979,
+      "phone": null,
+      "website": "http://www.overtimebargrill.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - dedicated sports bar and grill in north Fort Worth",
+      "place_id": 423505083142997,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "TCU Horned Frogs"
+      ],
+      "specials": [],
+      "sources": [
+        "http://www.overtimebargrill.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Rogers Roundhouse",
+      "address": "1616 Rogers Rd",
+      "city": "Fort Worth",
+      "state": "TX",
+      "postal": "76107",
+      "latitude": 32.72730902,
+      "longitude": -97.36516488,
+      "phone": null,
+      "website": "http://www.rogersroundhouse.com/",
+      "category": "Beer Garden",
+      "sports_suitability": "Medium-high - beer garden patio with TVs, large-group picnic tables",
+      "place_id": 415070617266506,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "TCU Horned Frogs"
+      ],
+      "specials": [],
+      "sources": [
+        "http://www.rogersroundhouse.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Upper 90 on College",
+      "address": "961 W Magnolia Ave",
+      "city": "Fort Worth",
+      "state": "TX",
+      "postal": "76104",
+      "latitude": 32.73028816,
+      "longitude": -97.33480037,
+      "phone": null,
+      "website": "http://facebook.com/U90FW",
+      "category": "Sports Bar",
+      "sports_suitability": "High - dedicated sports bar, flat screens and two wall-sized projectors, every sports package claimed in venue description",
+      "place_id": 424984536319711,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "TCU Horned Frogs"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "$3 wells and $2.75 domestic beers",
+          "terms": "3-7pm; also morning hospital-district happy hour in venue description; confirm current pricing",
+          "source_url": "http://facebook.com/U90FW",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "daily"
+        }
+      ],
+      "sources": [
+        "http://facebook.com/U90FW"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Sidecar Social Frisco",
+      "address": "6770 Winning Dr",
+      "city": "Frisco",
+      "state": "TX",
+      "postal": "75034",
+      "latitude": 33.10774702,
+      "longitude": -96.82701955,
+      "phone": "(972) 678-0240",
+      "website": "https://sidecarsocial.com/frisco/",
+      "category": "Sports Bar",
+      "sports_suitability": "Large sports lounge at The Star, huge screens, group/Cowboys game day",
+      "place_id": "182399958097786",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "Texas Rangers",
+        "FC Dallas"
+      ],
+      "specials": [
+        {
+          "title": "Daily Happy Hour",
+          "description": "Daily happy hour; kitchen open till 1:30am per venue description",
+          "terms": "21+ after 9pm; Back Room 21+ after 8pm; times/prices not stated on official page checked",
+          "source_url": "https://sidecarsocial.com/frisco/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "daily"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 182399958097786",
+        "https://sidecarsocial.com/frisco/"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Derbyshire",
+      "address": "6142 Frisco Square Blvd",
+      "city": "Frisco",
+      "state": "TX",
+      "postal": "75034",
+      "latitude": 33.15120549,
+      "longitude": -96.83408138,
+      "phone": "(945) 217-0464",
+      "website": "http://derbyshirefrisco.com/",
+      "category": "British Restaurant",
+      "sports_suitability": "British pub, many TVs, soccer/NFL; official site lists Bears and FC Dallas games",
+      "place_id": "1168650964177419",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Premier League",
+        "Chicago Bears",
+        "FC Dallas"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour Mon-Fri 3-6pm",
+          "description": "Happy hour Monday-Friday 3pm-6pm per venue description",
+          "terms": "Prices not confirmed on official site checked",
+          "source_url": "http://derbyshirefrisco.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "Mon-Fri 3-6pm"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 1168650964177419",
+        "http://derbyshirefrisco.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Green Gator Frisco",
+      "address": "5566 Main St #110",
+      "city": "Frisco",
+      "state": "TX",
+      "postal": "75033",
+      "latitude": 33.15288807,
+      "longitude": -96.83856355,
+      "phone": "(214) 618-2334",
+      "website": "https://greengatorfrisco.com/",
+      "category": "Cajun & Creole Restaurant",
+      "sports_suitability": "Cajun sports bar walking distance Toyota Stadium, large screens, patios",
+      "place_id": "1421069121716676",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "FC Dallas",
+        "Dallas Cowboys",
+        "New Orleans Saints"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour and Late Night Happy Hour",
+          "description": "Venue promotes best happy hour in Frisco with late night happy hour",
+          "terms": "Times/prices not stated on official about page checked",
+          "source_url": "https://greengatorfrisco.com/about",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring; days/times unspecified"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 1421069121716676",
+        "https://greengatorfrisco.com/",
+        "https://greengatorfrisco.com/about"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Owl Bar",
+      "address": "6363 Dallas Pkwy",
+      "city": "Frisco",
+      "state": "TX",
+      "postal": "75034",
+      "latitude": 33.13016874,
+      "longitude": -96.82635304,
+      "phone": "(972) 292-9988",
+      "website": "https://theowlfrisco.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Spirits bar with large screen(s); lower-key game viewing",
+      "place_id": "610499417163459",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 610499417163459",
+        "https://theowlfrisco.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Buffalo Wild Wings",
+      "address": "315 W. State Hwy. 114",
+      "city": "Grapevine",
+      "state": "TX",
+      "postal": "76051",
+      "latitude": 32.92141412,
+      "longitude": -97.08072487,
+      "phone": null,
+      "website": "http://www.buffalowildwings.com/locations/us/tx/grapevine/315-w--state-hwy--114/sports-bar-1796",
+      "category": "Sports Bar",
+      "sports_suitability": "High - chain sports bar, many big screens",
+      "place_id": 436155049098974,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "http://www.buffalowildwings.com/locations/us/tx/grapevine/315-w--state-hwy--114/sports-bar-1796"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chicken N Pickle - Grapevine",
+      "address": "4600 Merlot Ave",
+      "city": "Grapevine",
+      "state": "TX",
+      "postal": "76051",
+      "latitude": 32.886831093513,
+      "longitude": -97.098111967324,
+      "phone": null,
+      "website": "https://chickennpickle.com/location/grapevine/",
+      "category": "Sports Bar",
+      "sports_suitability": "Medium-high - sports bar/restaurant with pickleball and yard games, good for watching sports attribute",
+      "place_id": 748961140585199,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "$2 off happy hour items including signature cocktails, margaritas, local beer, wine, shareables and beer flight",
+          "terms": "Monday-Friday 3-6pm",
+          "source_url": "https://chickennpickle.com/location/grapevine/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "Monday-Friday"
+        },
+        {
+          "title": "Mini Monday",
+          "description": "Choice of select favorites for $10 on Mondays",
+          "terms": "Mondays; see official events listing",
+          "source_url": "https://chickennpickle.com/location/grapevine/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Mondays"
+        }
+      ],
+      "sources": [
+        "https://chickennpickle.com/location/grapevine/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chill Restaurant & Bar",
+      "address": "814 S Main St",
+      "city": "Grapevine",
+      "state": "TX",
+      "postal": "76051",
+      "latitude": 32.93300672,
+      "longitude": -97.07871982,
+      "phone": null,
+      "website": "http://www.chilldfw.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 30+ big-screen TVs and game-day positioning on official site",
+      "place_id": 1126608504931227,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "All-day happy hour",
+          "description": "$4 wells, $5 calls, $3.25 domestic pints, $4 house wines",
+          "terms": "Every day all day per official site; Friday/Saturday listed til 7pm in weekly specials",
+          "source_url": "https://chilldfw.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "daily"
+        },
+        {
+          "title": "Monday half-price pizzas",
+          "description": "1/2 price pizzas Mondays, trivia 8pm, karaoke 10pm",
+          "terms": "All day Monday",
+          "source_url": "https://chilldfw.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Mondays"
+        }
+      ],
+      "sources": [
+        "http://www.chilldfw.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Crush It! Sports Lounge",
+      "address": "401 W State Hwy 114",
+      "city": "Grapevine",
+      "state": "TX",
+      "postal": "76051",
+      "latitude": 32.921461187449,
+      "longitude": -97.081439492291,
+      "phone": null,
+      "website": "http://crushitsocial.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 35 big-screen TVs plus multi-sport simulators",
+      "place_id": 288637650145784,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "http://crushitsocial.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Rock & Brews",
+      "address": "520 W State Hwy 114",
+      "city": "Grapevine",
+      "state": "TX",
+      "postal": "76051",
+      "latitude": 32.925014060369,
+      "longitude": -97.082179784775,
+      "phone": null,
+      "website": "https://www.rockandbrews.com/grapevine",
+      "category": "Theme Restaurant",
+      "sports_suitability": "Medium-high - gastropub hosting sports watch parties per listing",
+      "place_id": 920144215701993,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "https://www.rockandbrews.com/grapevine"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Bronco's Sports Bar & Grill",
+      "address": "900 Airport Fwy Ste 166",
+      "city": "Hurst",
+      "state": "TX",
+      "postal": "76054",
+      "latitude": 32.84038351,
+      "longitude": -97.19233057,
+      "phone": null,
+      "website": "http://www.broncossportsbar.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - neighborhood sports bar, dozens of TVs",
+      "place_id": 732847014684964,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "$3.75 wells, $4 wine, $2.75 selected domestic pints, $8 selected domestic pitchers, $0.75 off bottle/can beer",
+          "terms": "Daily 11am-7pm",
+          "source_url": "https://broncossportsbar.com/hurst-bronco-s-sports-bar-and-grill-happy-hour-specials",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "daily"
+        },
+        {
+          "title": "Happy hour food",
+          "description": "Half price most appetizers and $0.99 wings",
+          "terms": "Monday-Friday 4-7pm",
+          "source_url": "https://broncossportsbar.com/hurst-bronco-s-sports-bar-and-grill-happy-hour-specials",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Monday-Friday"
+        }
+      ],
+      "sources": [
+        "http://www.broncossportsbar.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Volcano's Sports Bar and Grill",
+      "address": "129 E Harwood Rd",
+      "city": "Hurst",
+      "state": "TX",
+      "postal": "76054-3005",
+      "latitude": 32.85130659,
+      "longitude": -97.16939386,
+      "phone": null,
+      "website": "http://www.volcanosbarandgrill.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 22 flat-screen TVs and two big screens per listing summary",
+      "place_id": 629965691612116,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "http://www.volcanosbarandgrill.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chop Sports Las Colinas",
+      "address": "5910 N MacArthur Blvd #157",
+      "city": "Irving",
+      "state": "TX",
+      "postal": "75039",
+      "latitude": 32.89262335,
+      "longitude": -96.96018805,
+      "phone": null,
+      "website": "https://www.chopsportslascolinas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - wall-to-wall screens, dedicated sports bar",
+      "place_id": 967828971363864,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "$5 well cocktails, $5 freezer shots",
+          "terms": "2-7pm Monday-Friday",
+          "source_url": "https://www.chopsportslascolinas.com/menus/daily-specials?location=chop-sports-las-colinas",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Monday-Friday"
+        },
+        {
+          "title": "MMM... Mondays",
+          "description": "All-day happy hour, $1 off draft beer, $5 well cocktails, $5 freezer shots",
+          "terms": "Mondays",
+          "source_url": "https://www.chopsportslascolinas.com/events/mmm-mondays",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Mondays"
+        }
+      ],
+      "sources": [
+        "https://www.chopsportslascolinas.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Mama Tried Irving",
+      "address": "340 W Las Colinas Blvd. #100",
+      "city": "Irving",
+      "state": "TX",
+      "postal": "75039",
+      "latitude": 32.874514,
+      "longitude": -96.9452164,
+      "phone": null,
+      "website": "http://mamatriedtexas.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Medium-high - honky-tonk sports bar, 14 screens, 20 taps",
+      "place_id": 381664057445697,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "http://mamatriedtexas.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Spirit Grille",
+      "address": "4030 N MacArthur Blvd",
+      "city": "Irving",
+      "state": "TX",
+      "postal": "75038-6424",
+      "latitude": 32.86125948,
+      "longitude": -96.95816699,
+      "phone": null,
+      "website": "https://thespiritgrille.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High - 20 TVs, game audio for major local games per official site",
+      "place_id": 583815000114483,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour until 7pm",
+          "description": "Happy hour runs until 7pm (pricing not published in source read)",
+          "terms": "Tuesdays noted with bingo; confirm days/pricing with venue",
+          "source_url": "https://thespiritgrille.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "weekly"
+        }
+      ],
+      "sources": [
+        "https://thespiritgrille.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Yard House",
+      "address": "320 Las Colinas Blvd W",
+      "city": "Irving",
+      "state": "TX",
+      "postal": "75039-5680",
+      "latitude": 32.87448488,
+      "longitude": -96.94436312,
+      "phone": null,
+      "website": "https://www.yardhouse.com/locations/tx/irving/las-colinas-toyota-music-factory/8367?cmpid=br%3Ayh_ag%3Aie_ch%3Aloc_ca%3AYHGMB_sn%3Agmb_gt%3Airving-tx-8367_pl%3Alocurl_rd%3A1063",
+      "category": "Sports Bar",
+      "sports_suitability": "Medium-high - gastropub/sports bar category, multiple TVs",
+      "place_id": 776508553488891,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "https://www.yardhouse.com/locations/tx/irving/las-colinas-toyota-music-factory/8367?cmpid=br%3Ayh_ag%3Aie_ch%3Aloc_ca%3AYHGMB_sn%3Agmb_gt%3Airving-tx-8367_pl%3Alocurl_rd%3A1063"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chill Bar & Grill",
+      "address": "2513 S Stemmons Fwy",
+      "city": "Lewisville",
+      "state": "TX",
+      "postal": "75067",
+      "latitude": 33.00171689,
+      "longitude": -96.96478102,
+      "phone": "(972) 315-2445",
+      "website": "https://chillbarlewisville.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Sports bar/grill, patio, live music/karaoke, multiple TVs",
+      "place_id": "2863175850657148",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 2863175850657148",
+        "https://chillbarlewisville.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Rusty Beagle Sports Grill",
+      "address": "1301 FM 407",
+      "city": "Lewisville",
+      "state": "TX",
+      "postal": "75077",
+      "latitude": 33.07174143,
+      "longitude": -97.02844835,
+      "phone": "(972) 317-1682",
+      "website": "https://www.rustybeagle.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "16 TVs + two 120in projectors, family-friendly, patio",
+      "place_id": "785875319220358",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 785875319220358",
+        "https://www.rustybeagle.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Twin Peaks",
+      "address": "2601 S Stemmons Fwy",
+      "city": "Lewisville",
+      "state": "TX",
+      "postal": "75067",
+      "latitude": 33.00102223,
+      "longitude": -96.96331282,
+      "phone": "(214) 488-7222",
+      "website": "https://twinpeaksrestaurant.com/locations/lewisville-tx",
+      "category": "Sports Bar",
+      "sports_suitability": "Lodge sports bar wall-to-wall TVs, UFC promotion",
+      "place_id": "427637299420554",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "UFC"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 427637299420554",
+        "https://twinpeaksrestaurant.com/locations/lewisville-tx"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "19 Degrees Sports Bar & Grill",
+      "address": "6993 Stars Ave",
+      "city": "McKinney",
+      "state": "TX",
+      "postal": "75070",
+      "latitude": 33.14271463,
+      "longitude": -96.70447826,
+      "phone": "(972) 908-2848",
+      "website": "http://19degreesbar.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Inside McKinney Children's Health StarCenter, 10 TVs+projector with sound; schedule-dependent hours",
+      "place_id": "591102052515288",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Stars",
+        "Dallas Cowboys"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 591102052515288",
+        "http://19degreesbar.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Chop Sports McKinney HUB 121",
+      "address": "7560 State Hwy 121",
+      "city": "McKinney",
+      "state": "TX",
+      "postal": "75070",
+      "latitude": 33.134936833104,
+      "longitude": -96.709948165661,
+      "phone": "(214) 618-1004",
+      "website": "https://www.chopsportsmckinney.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "High-energy sports bar, rooftop, big screens, pool/karaoke",
+      "place_id": "3417351565229493",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 3417351565229493",
+        "https://www.chopsportsmckinney.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Tailgaters Mckinney - Best Sports Bar, Game bar & Grill",
+      "address": "4150 Eldorado Pkwy Ste 800",
+      "city": "McKinney",
+      "state": "TX",
+      "postal": "75070",
+      "latitude": 33.16907614,
+      "longitude": -96.67140379,
+      "phone": "(214) 592-8016",
+      "website": "http://tailgaterstx.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Wall-to-wall TVs, daily specials claimed, pool/karaoke",
+      "place_id": "1738287263476140",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 1738287263476140",
+        "http://tailgaterstx.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Stix Icehouse",
+      "address": "301 Eldorado Pkwy",
+      "city": "McKinney",
+      "state": "TX",
+      "postal": "75069",
+      "latitude": 33.178732577688,
+      "longitude": -96.622341871262,
+      "phone": "(214) 592-8335",
+      "website": "http://www.thestixicehouse.com/",
+      "category": "Bar & Grill",
+      "sports_suitability": "14-acre icehouse, TVs, family/group, outdoor games; Mon closed",
+      "place_id": "308276508145265",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour Tue-Fri 3-6pm",
+          "description": "Happy hour prices on draft beer, wine by glass, wells, calls, signature sippies",
+          "terms": "Official page says Tue-Fri 3-6pm (menu/Visit McKinney list 2-6pm and reverse Fri-Sat 9-11pm; confirm start time)",
+          "source_url": "https://www.thestixicehouse.com/happy-hour",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Tue-Fri 3-6pm per official happy-hour page"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 308276508145265",
+        "http://www.thestixicehouse.com/",
+        "https://www.thestixicehouse.com/happy-hour"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Sparks Sports Bar",
+      "address": "5209 Rufe Snow Dr",
+      "city": "North Richland Hills",
+      "state": "TX",
+      "postal": "76180",
+      "latitude": 32.84492555,
+      "longitude": -97.23931429,
+      "phone": null,
+      "website": "https://www.sparksnrh.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Medium-high - neighborhood sports bar, pool/darts, sports on TV; call to confirm game",
+      "place_id": 756248275645897,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [
+        {
+          "title": "Happy hour",
+          "description": "Domestic bottles and drafts $3.25, well drinks $3.25",
+          "terms": "Every day noon-7pm per venue description; confirm current pricing",
+          "source_url": "https://www.sparksnrh.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "daily"
+        }
+      ],
+      "sources": [
+        "https://www.sparksnrh.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Hideout",
+      "address": "8236 Bedford Euless Rd",
+      "city": "North Richland Hills",
+      "state": "TX",
+      "postal": "76180",
+      "latitude": 32.833519431497,
+      "longitude": -97.204150551842,
+      "phone": null,
+      "website": "https://thehideouttx.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Medium - sports bar with pool/karaoke/live music, NFL on TV per reviews",
+      "place_id": 1107243239886379,
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Rangers",
+        "Dallas Mavericks",
+        "Dallas Stars"
+      ],
+      "specials": [],
+      "sources": [
+        "https://thehideouttx.com/"
+      ],
+      "confidence": "medium",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Buffalo Wild Wings",
+      "address": "3625 N Central Expy Suite 100 Suite 100",
+      "city": "Plano",
+      "state": "TX",
+      "postal": "75023",
+      "latitude": 33.0463076,
+      "longitude": -96.70067346,
+      "phone": "(469) 467-9464",
+      "website": "http://www.buffalowildwings.com/locations/us/tx/plano/3625-central-expressway,-suite-100/sports-bar-117",
+      "category": "Sports Bar",
+      "sports_suitability": "Chain sports bar, many big screens, wings",
+      "place_id": "1286272528571337",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "Texas Rangers"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 1286272528571337",
+        "http://www.buffalowildwings.com/locations/us/tx/plano/3625-central-expressway,-suite-100/sports-bar-117"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Plano Sports Tavern",
+      "address": "3000 Custer Rd #345",
+      "city": "Plano",
+      "state": "TX",
+      "postal": "75075",
+      "latitude": 33.03862655,
+      "longitude": -96.73299998,
+      "phone": "(972) 599-7598",
+      "website": "http://planosportstavern.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "Neighborhood sports tavern, audio/video system, live music weekends",
+      "place_id": "742947136813214",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "Texas Rangers"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 742947136813214",
+        "http://planosportstavern.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Tailgaters Plano - Best Sports Bar & Grill",
+      "address": "3033 W Parker Rd #109",
+      "city": "Plano",
+      "state": "TX",
+      "postal": "75023",
+      "latitude": 33.04195273,
+      "longitude": -96.75192866,
+      "phone": "(972) 867-3400",
+      "website": "https://tailgatersplano.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "30+ TVs, NFL Sunday Ticket, college football Saturdays",
+      "place_id": "876286427746287",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Texas Longhorns",
+        "Oklahoma Sooners"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour Sun-Fri 3-7pm",
+          "description": "Happy hour at bar Sun-Fri 3-7pm, bucket 5 cans for price of 4",
+          "terms": "Not Saturdays; availability/draft small pricing terms on site",
+          "source_url": "https://tailgatersplano.com/happy-hour-plano",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Sun-Fri 3-7pm"
+        },
+        {
+          "title": "NFL Sunday Madness / MNF / TNF specials",
+          "description": "Sunday every NFL game with drink specials; Mon/Thu night football specials 7-11pm",
+          "terms": "Specials based on availability",
+          "source_url": "https://tailgatersplano.com/happy-hour-plano",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Sun all day; Mon/Thu 7-11pm in season"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 876286427746287",
+        "https://tailgatersplano.com/",
+        "https://tailgatersplano.com/happy-hour-plano"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Fillmore Pub",
+      "address": "1004 E 15th St",
+      "city": "Plano",
+      "state": "TX",
+      "postal": "75074",
+      "latitude": 33.01957768,
+      "longitude": -96.7003813,
+      "phone": "(972) 423-2400",
+      "website": "http://www.thefillmorepub.com/",
+      "category": "Gastropub",
+      "sports_suitability": "Downtown Plano gastropub, sports viewings, trivia/live music; smaller screen count",
+      "place_id": "1269254583614359",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys"
+      ],
+      "specials": [],
+      "sources": [
+        "places details --summary place_id 1269254583614359",
+        "http://www.thefillmorepub.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Benders Sports & Spirits",
+      "address": "300 N Coit Rd Suite 130",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75080",
+      "latitude": 32.95405107,
+      "longitude": -96.76851029,
+      "phone": "(972) 925-0301",
+      "website": "https://benderssportsandspirits.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Richardson sports bar, TVs on every wall / multiple big screens with audio per official site",
+      "place_id": 1998346940349203,
+      "teams_verified": [
+        {
+          "team": "Green Bay Packers",
+          "evidence": "Home of North Texas Cheddarheads, Richardson location, per Nov 2026 guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://benderssportsandspirits.com/",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Northside Drafthouse",
+      "address": "3000 Northside Blvd Suite 800",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75080",
+      "latitude": 32.9934496,
+      "longitude": -96.74967181,
+      "phone": "(972) 238-7915",
+      "website": "http://www.northsidedrafthouse.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "medium - Richardson/UTD-area drafthouse sports bar, 50 taps per venue description; TV count not stated on official homepage",
+      "place_id": 1057048058285016,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "$3 PBR Cans",
+          "description": "$3 PBR cans, 11am-12am",
+          "terms": "Official homepage lists price/time without specifying days",
+          "source_url": "http://www.northsidedrafthouse.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "http://www.northsidedrafthouse.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Soccer Spectrum",
+      "address": "1251 Digital Dr",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75081",
+      "latitude": 32.97359994,
+      "longitude": -96.70272775,
+      "phone": "(972) 644-8845",
+      "website": "http://www.soccerspectrum.com/",
+      "category": "Sports Bar / Soccer Facility",
+      "sports_suitability": "medium - Richardson soccer facility with full bar/pizzeria and multiple TVs; strongest for soccer, also promoted Cowboys/Mavericks game days in Oct 2026",
+      "place_id": 804332880726381,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Official venue social posts Oct 17 and Oct 23, 2026 promoted game-day specials for every Cowboys and Mavericks game",
+          "source_url": "https://www.instagram.com/p/Dems908l7xE/",
+          "evidence_level": "official"
+        },
+        {
+          "team": "Dallas Mavericks",
+          "evidence": "Official venue social posts Oct 17 and Oct 23, 2026 promoted game-day specials for every Mavericks and Cowboys game",
+          "source_url": "https://www.instagram.com/p/Dems908l7xE/",
+          "evidence_level": "official"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Kick Off The New Year tournament food and bar specials",
+          "description": "$21 buckets, $5 Green Teas, $1 off pepperoni rolls during Jan 2 men's open 7v7 tournament",
+          "terms": "Dated tournament special on official homepage; year shown as 2027 in banner filename, confirm before relying",
+          "source_url": "http://www.soccerspectrum.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": "2027-01-02",
+          "confidence": "medium",
+          "recurrence": "one-time dated"
+        }
+      ],
+      "sources": [
+        "http://www.soccerspectrum.com/",
+        "https://www.instagram.com/p/Dems908l7xE/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Brass Tap",
+      "address": "1251 State St Ste 650",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75082",
+      "latitude": 33.00163629,
+      "longitude": -96.70108478,
+      "phone": "(469) 757-7862",
+      "website": "https://www.brasstapbeerbar.com/richardson",
+      "category": "Beer Bar / Sports Bar",
+      "sports_suitability": "medium - CityLine Richardson craft beer bar, TVs tuned to sports; 36 TVs per game-day bar listing",
+      "place_id": 813162199667867,
+      "teams_verified": [
+        {
+          "team": "Cleveland Browns",
+          "evidence": "Browns Backers Richardson bar at 1251 State St Suite 650 per Nov 2026 guide",
+          "source_url": "https://roamrecs.com/guide/dallas-nfl-bars-guide",
+          "evidence_level": "third_party_guide"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "https://www.brasstapbeerbar.com/richardson",
+        "https://roamrecs.com/guide/dallas-nfl-bars-guide"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "The Wing'D Nut",
+      "address": "720 E Campbell Rd Suite 400",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75081",
+      "latitude": 32.974337474659,
+      "longitude": -96.715714941755,
+      "phone": "(833) 367-3652",
+      "website": "https://www.wingdnut.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Richardson sports bar, 19 TVs per venue self-description in place listing",
+      "place_id": 1122290231706742,
+      "teams_verified": [],
+      "teams_likely_assumed": [],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "11am-7pm: $4 wells, $3.50 domestic drafts and bottles, $5.25 craft drafts and import bottles, $5.25-$6.25 premiums, $5.75 wine",
+          "terms": "Official homepage lists times/prices without specifying days",
+          "source_url": "https://www.wingdnut.com/",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "medium",
+          "recurrence": "recurring weekly"
+        }
+      ],
+      "sources": [
+        "https://www.wingdnut.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Wizards Sports Cafe",
+      "address": "747 S Central Expy",
+      "city": "Richardson",
+      "state": "TX",
+      "postal": "75080",
+      "latitude": 32.94291005,
+      "longitude": -96.7405268,
+      "phone": "(972) 235-0371",
+      "website": "http://www.wizardssportscafe.com/",
+      "category": "Sports Bar",
+      "sports_suitability": "high - Richardson sports cafe, official site says we show every game / all major sports, 12,000+ sq ft, skyboxes",
+      "place_id": 382000610545894,
+      "teams_verified": [
+        {
+          "team": "Dallas Cowboys",
+          "evidence": "Official homepage displays Cowboys, Mavericks, Rangers and Stars imagery under We Show ALL The Major Sports",
+          "source_url": "http://www.wizardssportscafe.com/",
+          "evidence_level": "official"
+        },
+        {
+          "team": "Dallas Mavericks",
+          "evidence": "Official homepage displays Mavericks imagery under We Show ALL The Major Sports",
+          "source_url": "http://www.wizardssportscafe.com/",
+          "evidence_level": "official"
+        },
+        {
+          "team": "Texas Rangers",
+          "evidence": "Official homepage displays Rangers imagery under We Show ALL The Major Sports",
+          "source_url": "http://www.wizardssportscafe.com/",
+          "evidence_level": "official"
+        },
+        {
+          "team": "Dallas Stars",
+          "evidence": "Official homepage displays Stars imagery under We Show ALL The Major Sports",
+          "source_url": "http://www.wizardssportscafe.com/",
+          "evidence_level": "official"
+        }
+      ],
+      "teams_likely_assumed": [],
+      "specials": [],
+      "sources": [
+        "http://www.wizardssportscafe.com/"
+      ],
+      "confidence": "high",
+      "existing_seed": false,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    },
+    {
+      "name": "Walk-On's Sports Bistreaux",
+      "address": "5774 Grandscape Blvd Ste 200",
+      "city": "The Colony",
+      "state": "TX",
+      "postal": "75056",
+      "latitude": 33.07546063,
+      "longitude": -96.86057078,
+      "phone": "(972) 410-2024",
+      "website": "https://locate.walk-ons.com/tx/thecolony/restaurants-406.html",
+      "category": "Sports Bar",
+      "sports_suitability": "Louisiana sports bistreaux, wall-to-wall TVs, game audio select games, large groups",
+      "place_id": "1019232935400643",
+      "teams_verified": [],
+      "teams_likely_assumed": [
+        "Dallas Cowboys",
+        "Dallas Mavericks",
+        "Dallas Stars",
+        "Texas Rangers"
+      ],
+      "specials": [
+        {
+          "title": "Happy Hour",
+          "description": "Happy Hour Mon-Fri 2-7pm and Sunday 11am-11pm",
+          "terms": "Local highlights on official location page; prices not stated",
+          "source_url": "https://locate.walk-ons.com/tx/thecolony/restaurants-406.html",
+          "verified_at": "2026-12-28",
+          "expires_at": null,
+          "confidence": "high",
+          "recurrence": "Mon-Fri 2-7pm; Sun 11am-11pm"
+        }
+      ],
+      "sources": [
+        "places details --summary place_id 1019232935400643",
+        "https://locate.walk-ons.com/tx/thecolony/restaurants-406.html"
+      ],
+      "confidence": "high",
+      "existing_seed": true,
+      "place_id_source": "places_connector_numeric_id_not_google_place_id"
+    }
+  ]
+}
