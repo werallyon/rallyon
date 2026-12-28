@@ -4,6 +4,7 @@ import { isCurrentAuthAction as isAuthActionCurrent, isCurrentAuthHydration } fr
 import { getUserWithProfile, mergeAuthUserWithProfile } from './profileService';
 import { getFavoriteTeams, normalizeFavoriteTeams } from './teamPreferenceService';
 import { splitUserUpdatePayload } from './userUpdatePayload.js';
+import { isDemoMode } from '../config/dataMode';
 
 export interface SignUpParams {
   firstName: string;
@@ -211,7 +212,12 @@ export class AuthService {
     return error ? { success: false, error: error.message } : { success: true };
   }
 
-  async signInDemoUser(): Promise<AuthResponse> { this.authActionRevision++; this.profileWriteRevision++; this.currentUser = demoUser; this.notify(); return { success: true, user: demoUser }; }
+  async signInDemoUser(): Promise<AuthResponse> {
+    // The demo identity bypasses Auth entirely; it must never be reachable
+    // in a production build, even if a stale UI surface still calls it.
+    if (!isDemoMode) return { success: false, error: 'Demo sign-in is disabled outside explicit demo mode.' };
+    this.authActionRevision++; this.profileWriteRevision++; this.currentUser = demoUser; this.notify(); return { success: true, user: demoUser };
+  }
 
   async sendPasswordReset(email: string) {
     if (!this.client) return { success: false, message: 'Supabase is not configured.' };

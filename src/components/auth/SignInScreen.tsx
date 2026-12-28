@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, AlertCircle, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { isDemoMode } from '../../config/dataMode';
 
 interface SignInScreenProps {
   onBack: () => void;
@@ -174,7 +175,8 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({
           </button>
         </div>
 
-        {/* Demo User Fast Access */}
+        {/* Demo access exists only in explicit demo mode, never production. */}
+        {isDemoMode && (
         <div className="pt-4">
           <button
             onClick={() => signInDemoUser()}
@@ -184,6 +186,7 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({
             ⚡ Fast Demo Sign-In (Alex Taylor)
           </button>
         </div>
+        )}
       </div>
 
       {/* Bottom Switch */}
