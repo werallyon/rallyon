@@ -50,8 +50,8 @@ test('unimplemented commercial provider stays unavailable and returns no fabrica
 });
 
 test('empty Supabase games remain empty unless a real provider returns games', () => {
-  assert.match(gameService, /supabase\.from\('games'\)\.select\('\*'\)/);
-  assert.match(gameService, /return\s+\(data\s*\?\?\s*\[\]\)[\s\S]*?\.map\(mapGame\)[\s\S]*?\.filter\(\(game\) => isRelevantGame\(game, now\)\)[\s\S]*?\.sort\(sortGamesForFanDisplay\)/);
+  assert.match(gameService, /\.from\('games'\)\s*\.select\(STORED_GAME_COLUMNS\)/);
+  assert.match(gameService, /return rows\s*\.map\(mapGame\)\s*\.filter\(\(game\) => isRelevantGame\(game, now\)\)\s*\.sort\(sortGamesForFanDisplay\)/);
   assert.doesNotMatch(gameService, /SEEDED_GAMES|seedData/);
   assert.match(app, /storedGames\.length\s*\?\s*storedGames\s*:\s*await\s*sportsService\.getGames\(\)/);
 });

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, ArrowRight, ShieldCheck, Flame, Users, MapPin } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { isDemoMode } from '../../config/dataMode';
 
 interface WelcomeScreenProps {
   onGoToSignUp: () => void;
@@ -142,7 +143,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onGoToSignUp, onGo
           </button>
         </div>
 
-        {/* Clearly labeled isolated development demo bypass */}
+        {/* Demo bypass exists only in explicit demo mode, never production. */}
+        {isDemoMode && (
         <div className="pt-2">
           <button
             onClick={() => signInDemoUser()}
@@ -153,6 +155,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onGoToSignUp, onGo
             <span>Continue as Demo User (Austin Fan Demo)</span>
           </button>
         </div>
+        )}
 
         <p className="text-[10px] text-center text-neutral-500 pt-1">
           By continuing, you agree to RallyOn's Terms & Community Guidelines.

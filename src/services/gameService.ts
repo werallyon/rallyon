@@ -67,12 +67,48 @@ function mapGame(row: any): SportsGame {
   };
 }
 
-export async function getStoredGames(): Promise<SportsGame[]> {
-  if (!supabase) return [];
-  const { data, error } = await supabase.from('games').select('*').order('start_time');
-  if (error) throw error;
-  const now = Date.now();
-  return (data ?? [])
+export const STORED_GAMES_PAGE_SIZE = 500;
+const STORED_GAMES_MAX_ROWS = 10000;
+const STORED_GAME_COLUMNS =
+  'id,league,sport,event_type,participants,home_team,away_team,start_time,status,live_details,broadcast_network,broadcast,venue_name,season,external_game_id,last_updated';
+
+/**
+ * PostgREST filter matching isRelevantGame: the recent/upcoming window, plus
+ * live events whose scheduled start may be older than the window. Filtering
+ * server-side matters because games accumulate history indefinitely; an
+ * unbounded oldest-first read is truncated by the API row cap and current
+ * games silently disappear behind historical rows.
+ */
+export function storedGamesFilter(now: number): string {
+  const windowStart = new Date(now - GAME_HISTORY_WINDOW_MS).toISOString();
+  const windowEnd = new Date(now + GAME_LOOKAHEAD_WINDOW_MS).toISOString();
+  return `status.in.(LIVE,HALFTIME),and(start_time.gte.${windowStart},start_time.lte.${windowEnd})`;
+}
+
+export async function getStoredGames(
+  client: typeof supabase = supabase,
+  now: number = Date.now()
+): Promise<SportsGame[]> {
+  if (!client) return [];
+  const rows: any[] = [];
+  // Page until an empty page, advancing by the rows actually returned: a
+  // server row cap below the requested page size must neither be mistaken
+  // for the end of the result set nor skip rows between pages.
+  let offset = 0;
+  while (offset < STORED_GAMES_MAX_ROWS) {
+    const { data, error } = await client
+      .from('games')
+      .select(STORED_GAME_COLUMNS)
+      .or(storedGamesFilter(now))
+      .order('start_time')
+      .order('id')
+      .range(offset, offset + STORED_GAMES_PAGE_SIZE - 1);
+    if (error) throw error;
+    if (!data || data.length === 0) break;
+    rows.push(...data);
+    offset += data.length;
+  }
+  return rows
     .map(mapGame)
     .filter((game) => isRelevantGame(game, now))
     .sort(sortGamesForFanDisplay);
