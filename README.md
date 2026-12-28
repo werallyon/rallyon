@@ -31,8 +31,11 @@ The AI Concierge and Venue AI Marketing Studio run through the authenticated Sup
 Required Supabase Function secret:
 - `GEMINI_API_KEY` — stored only in Supabase Function secrets; never add it to a browser environment variable or source control.
 
-Optional Function secret:
-- `RALLYON_AI_MODEL` — Gemini model identifier; defaults to `gemini-2.5-flash`.
+Optional Function secrets:
+- `RALLYON_AI_MODEL`: Gemini model identifier; defaults to `gemini-2.5-flash`.
+- `RALLYON_AI_ALLOWED_ORIGINS`: comma separated extra exact CORS origins (https, or http localhost), for example an approved preview deployment origin.
+
+CORS is an allowlist, not a wildcard: `https://werallyon.com`, `https://www.werallyon.com`, and localhost dev origins on ports 3000 and 5173, plus any origins in `RALLYON_AI_ALLOWED_ORIGINS`. Browser requests from other origins are rejected. Requests are rate limited to 30 per authenticated user per hour and 60 per source IP per hour, returning 429 with a `Retry-After` header. The limiter is in memory per Edge Function isolate, so it is not a strict global quota; add a shared store before broad launch if usage grows.
 
 The function uses the caller's JWT and existing Row Level Security policies to read venue, game, and confirmed venue/game programming context. Business marketing requests additionally verify the authenticated user against the claimed venue owner. The function only returns content drafts; it does not publish promotions or write business content.
 
