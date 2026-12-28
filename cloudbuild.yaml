@@ -1,0 +1,47 @@
+# RallyOn dedicated Cloud Run deploy. Run only in a dedicated RallyOn
+# Google Cloud project under theroofingdrs@gmail.com.
+# NEVER run in TRD/CRD production project project-ee8b8ecd-2f9a-4200-89e.
+# Substitutions required:
+#   _REGION, _SERVICE, _VITE_SUPABASE_URL, _VITE_SUPABASE_PUBLISHABLE_KEY
+# Publishable key is browser-safe by design. No service-role or Gemini key here.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - VITE_SUPABASE_URL=${_VITE_SUPABASE_URL}
+      - --build-arg
+      - VITE_SUPABASE_PUBLISHABLE_KEY=${_VITE_SUPABASE_PUBLISHABLE_KEY}
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/rallyon/${_SERVICE}:$BUILD_ID
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/rallyon/${_SERVICE}:$BUILD_ID
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/rallyon/${_SERVICE}:$BUILD_ID
+      - --region
+      - ${_REGION}
+      - --platform
+      - managed
+      - --allow-unauthenticated
+      - --min-instances
+      - "0"
+      - --max-instances
+      - "2"
+      - --memory
+      - 256Mi
+      - --port
+      - "8080"
+substitutions:
+  _REGION: us-central1
+  _SERVICE: rallyon-web
+options:
+  logging: GCS_ONLY
