@@ -533,6 +533,18 @@ export class BusinessVenueService {
   // ==========================================
 
   calculateVenueReliability(venueId: string): VenueReliabilityScore {
+    if (!isDemoMode) {
+      // No production programming audit exists in this legacy service; do not
+      // fabricate a last-audit timestamp. Empty string means "no audit".
+      return {
+        venue_id: venueId,
+        score: 0,
+        confirmationRate: 0,
+        lastProgrammingAudit: '',
+        verifiedGamesCount: 0,
+        status: 'NEEDS_VERIFICATION'
+      };
+    }
     const programming = this.getProgrammingForVenue(venueId);
     const confirmedCount = programming.filter((p) => p.status === 'GAME_ON' || p.status === 'CONFIRMED').length;
     const totalCount = programming.length;

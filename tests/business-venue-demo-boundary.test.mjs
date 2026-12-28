@@ -8,7 +8,11 @@ function methodBody(method) {
   const declarations = [`  ${method}(`, `  async ${method}(`];
   const start = declarations.map((declaration) => service.indexOf(declaration)).filter((index) => index >= 0).sort((a, b) => a - b)[0];
   assert.notEqual(start, undefined, method + ' method declaration exists');
-  const end = service.indexOf('\n  }', start);
+  // Method bodies close with a lone two-space-indented brace. Searching for
+  // '\n  }' alone also matches the '  })' closing a multi-line parameter
+  // object type (submitClaim, redeemOffer), truncating the slice before the
+  // guard in the body.
+  const end = service.indexOf('\n  }\n', start);
   assert.notEqual(end, -1, method + ' method body closes');
   return service.slice(start, end + '\n  }'.length);
 }
@@ -58,6 +62,19 @@ test('production-mode analytics return zeros, never fabricated baseline metrics'
   const body = methodBody('getVenueAnalytics');
   assert.match(body, /if \(!isDemoMode\) \{[\s\S]*profileViews: 0[\s\S]*impressions: 0/);
   assert.doesNotMatch(body.slice(0, body.indexOf('const events')), /\+ (1284|942|750|2140|148|96|112|38|86|42|35|18)/);
+});
+
+test('production-mode reliability reports no audit instead of a fabricated timestamp', () => {
+  const body = methodBody('calculateVenueReliability');
+  assert.match(body, /if \(!isDemoMode\) \{[\s\S]*score: 0[\s\S]*lastProgrammingAudit: ''/);
+});
+
+test('QR check-in modal does not call demo-only QR, analytics, or redemption in production render', () => {
+  const modal = readFileSync(new URL('../src/components/business/QRCheckInModal.tsx', import.meta.url), 'utf8');
+  assert.match(modal, /import \{ isDemoMode \} from '\.\.\/\.\.\/config\/dataMode'/);
+  assert.match(modal, /const venueQR = isDemoMode \? businessVenueService\.getOrCreateVenueQRCode\(venue\.id\) : null;/);
+  assert.doesNotMatch(modal, /const venueQR = businessVenueService\.getOrCreateVenueQRCode/);
+  assert.match(modal, /if \(isDemoMode\) \{\s*businessVenueService\.recordAnalyticsEvent/);
 });
 
 test('demo fixture behavior remains opt-in through the shared data-mode flag', () => {

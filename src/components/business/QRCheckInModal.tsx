@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Venue, SportsGame, Promotion, Redemption } from '../../types';
 import { businessVenueService } from '../../services/businessVenueService';
+import { isDemoMode } from '../../config/dataMode';
 import { signalEngine } from '../../services/signalEngine';
 import { useAuth } from '../../context/AuthContext';
 
@@ -40,8 +41,11 @@ export const QRCheckInModal: React.FC<QRCheckInModalProps> = ({
   const [activeRedemption, setActiveRedemption] = useState<Redemption | null>(null);
   const [staffRedeemed, setStaffRedeemed] = useState(false);
 
-  // Get active venue QR code
-  const venueQR = businessVenueService.getOrCreateVenueQRCode(venue.id);
+  // Local QR tokens are a demo fixture only. Calling the legacy service in
+  // production throws (fail-closed boundary), which would crash this modal
+  // during render for every production venue. Production keeps GPS check-in
+  // and shows no QR token, analytics, or redemption simulation.
+  const venueQR = isDemoMode ? businessVenueService.getOrCreateVenueQRCode(venue.id) : null;
   const activePromos = businessVenueService.getPromotionsForVenue(venue.id);
   const bestPromo = activePromos[0];
 
@@ -68,16 +72,18 @@ export const QRCheckInModal: React.FC<QRCheckInModalProps> = ({
         2
       );
 
-      // 2. Track analytics event
-      businessVenueService.recordAnalyticsEvent({
-        venue_id: venue.id,
-        user_id: currentUser.id,
-        event_type: 'CHECK_IN',
-        game_id: activeGame?.id
-      });
+      // 2. Track analytics event (demo-only local store)
+      if (isDemoMode) {
+        businessVenueService.recordAnalyticsEvent({
+          venue_id: venue.id,
+          user_id: currentUser.id,
+          event_type: 'CHECK_IN',
+          game_id: activeGame?.id
+        });
+      }
 
-      // 3. Attempt offer redemption if promotion exists
-      if (bestPromo) {
+      // 3. Attempt offer redemption if promotion exists (demo only)
+      if (isDemoMode && venueQR && bestPromo) {
         const res = businessVenueService.redeemOffer({
           token: venueQR.token,
           userId: currentUser.id,
@@ -146,7 +152,8 @@ export const QRCheckInModal: React.FC<QRCheckInModalProps> = ({
               </div>
             )}
 
-            {/* Interactive QR Visual representation */}
+            {/* Interactive QR Visual representation (demo token only) */}
+            {venueQR && (
             <div className="bg-neutral-950 p-5 rounded-2xl border border-neutral-800 text-center space-y-3">
               <div className="w-44 h-44 mx-auto bg-white p-3 rounded-2xl shadow-inner flex flex-col items-center justify-center relative group">
                 {/* Visual SVG QR pattern */}
@@ -186,9 +193,11 @@ export const QRCheckInModal: React.FC<QRCheckInModalProps> = ({
                 Scan table tent at venue, or use 1-tap GPS verification.
               </div>
             </div>
+            )}
 
             {/* Actions */}
             <div className="space-y-2">
+              {venueQR && (
               <button
                 onClick={() => handlePerformCheckIn('QR_SCAN')}
                 disabled={isProcessing}
@@ -197,6 +206,7 @@ export const QRCheckInModal: React.FC<QRCheckInModalProps> = ({
                 <QrCode className="w-4 h-4" />
                 <span>{isProcessing ? 'Verifying QR Token...' : 'Scan Venue QR Code'}</span>
               </button>
+              )}
 
               <button
                 onClick={() => handlePerformCheckIn('GPS_ASSISTED')}
